@@ -16,7 +16,7 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 | V1 | Base limpa: código, marca fictícia, catálogo de demonstração, ilustrações, CI e licença | ✅ |
 | A1 | Abertura pública: varredura, histórico novo, README "em construção", CONTRIBUTING, SECURITY, templates, Gitleaks e actions por SHA | 🔄 em revisão |
 | C1 | Endurecimento pós-auditoria: nome da peça escapado no SVG, `next` mínimo 16.4.6 | 🔄 em revisão |
-| V2 | Identidade visual: refinar ilustrações e monograma, ícones (Apple, manifest), imagem de compartilhamento | ⏳ |
+| V2 | Identidade visual: refinar ilustrações e monograma, ícones (Apple, manifest), imagem de compartilhamento | 🔄 em revisão |
 | V3 | Conteúdo e SEO: aviso de loja fictícia, textos, metadados, `robots`/`sitemap` para quando estiver no ar | ⏳ |
 | V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | ⏳ |
 | V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | ⏳ |
@@ -60,6 +60,17 @@ Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. C
 - [ ] V3: faixa de loja fictícia e link do Instagram sem perfil de terceiros
 - [ ] V5: hashes no lugar de `'unsafe-inline'` na CSP e conferência do HSTS no ar
 
+### V2 · Identidade visual
+
+- [x] Ilustrações: colares e conjuntos dentro do quadro, pingentes maiores e pendurados no ponto certo do fio;
+      gancho dos brincos visível (gradiente próprio para linhas verticais)
+- [x] Imagem de compartilhamento do site e uma por peça (ilustração, nome, preços e aviso de loja fictícia),
+      geradas no build com `ImageResponse` (`src/og/`)
+- [x] Fontes Fraunces e Manrope em TTF, com as licenças OFL, em `src/og/fontes/`
+- [x] Ícone da Apple (180 px) e `manifest.webmanifest` para adicionar à tela inicial
+- [x] `metadataBase` e Open Graph no layout; `Content-Type: image/png` no `vercel.json` para as imagens geradas,
+      que saem sem extensão no export estático
+
 ## Determinado
 
 | Decisão | Data |
@@ -69,6 +80,7 @@ Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. C
 | Licença MIT | 30/11/2026 |
 | Repositório público desde já, como projeto em construção, depois da varredura da A1 | 03/12/2026 |
 | Histórico recriado do zero: o plano interno estava em todos os commits e no PR da V1 | 03/12/2026 |
+| Imagens de compartilhamento geradas no build, sem biblioteca nova (`next/og`); fontes versionadas com licença OFL | 03/12/2026 |
 | `next` atualizado para 16.4.6 (avisos de segurança até a 16.4.4) | 30/11/2026 |
 
 ## A determinar

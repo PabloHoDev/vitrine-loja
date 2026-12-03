@@ -93,6 +93,25 @@ function corrente(d: string, largura = 7): string {
   return `<path d="${d}" fill="none" stroke="url(#metal)" stroke-width="${largura}" stroke-linecap="round" stroke-dasharray="1 9"/><path d="${d}" fill="none" stroke="url(#metal)" stroke-width="${largura * 0.4}" opacity="0.8"/>`;
 }
 
+// Distância do centro ao topo de cada motivo, em múltiplos do tamanho: é onde o gancho ou o fio encosta.
+const TOPO: Record<Motivo, number> = { coracao: 0.75, gota: 1, perola: 0.75, estrela: 1, lua: 0.95, flor: 0.97, pedra: 0.62, liso: 0.55 };
+
+// Desenha o motivo pendurado: o topo dele encosta em (x, y).
+function pendurado(m: Motivo, x: number, y: number, t: number, pedra: string, cravejado: boolean): string {
+  return motivo(m, x, y + t * TOPO[m], t, pedra, cravejado);
+}
+
+type Ponto = [number, number];
+
+// Fio em curva (Bézier quadrática): devolve o caminho SVG, um ponto ao longo dele e o ponto mais baixo.
+function fio(inicio: Ponto, controle: Ponto, fim: Ponto) {
+  const em = (tt: number): Ponto => [
+    (1 - tt) ** 2 * inicio[0] + 2 * (1 - tt) * tt * controle[0] + tt ** 2 * fim[0],
+    (1 - tt) ** 2 * inicio[1] + 2 * (1 - tt) * tt * controle[1] + tt ** 2 * fim[1],
+  ];
+  return { d: `M${inicio[0]} ${inicio[1]} Q${controle[0]} ${controle[1]} ${fim[0]} ${fim[1]}`, em, base: em(0.5) };
+}
+
 function peca(p: Produto): string {
   const nome = normalizar(p.nome);
   const m = motivoDa(p);
@@ -102,7 +121,7 @@ function peca(p: Produto): string {
 
   switch (tipoDa(p)) {
     case "brinco":
-      return [-110, 110].map((dx) => `<circle cx="${c + dx}" cy="${c - 120}" r="16" fill="url(#metal)"/><path d="M${c + dx} ${c - 104} v40" stroke="url(#metal)" stroke-width="6"/>${motivo(m === "liso" ? "gota" : m, c + dx, c + 10, 78, pedra, cravejado)}`).join("");
+      return [-110, 110].map((dx) => `<circle cx="${c + dx}" cy="${c - 130}" r="16" fill="url(#metal)"/><path d="M${c + dx} ${c - 114} v44" stroke="url(#fio)" stroke-width="6"/>${pendurado(m === "liso" ? "gota" : m, c + dx, c - 72, 78, pedra, cravejado)}`).join("");
     case "argola": {
       const r = nome.includes("grande") ? 150 : nome.includes("pequena") || nome.includes("2 cm") ? 95 : 120;
       const espessura = nome.includes("larga") || nome.includes("tubo") ? 22 : nome.includes("fina") ? 7 : 13;
@@ -117,13 +136,12 @@ function peca(p: Produto): string {
       }).join("");
     }
     case "colar": {
-      const fio = `M150 170 Q${c} ${c + 260} 650 170`;
-      if (nome.includes("riviera")) {
-        const xs = Array.from({ length: 17 }, (_, i) => { const tt = (i + 2) / 20; return [(1 - tt) ** 2 * 150 + 2 * (1 - tt) * tt * c + tt ** 2 * 650, (1 - tt) ** 2 * 170 + 2 * (1 - tt) * tt * (c + 260) + tt ** 2 * 170] as [number, number]; });
-        return corrente(fio) + pontos(xs, 13, "url(#pedra)");
-      }
-      if (nome.includes("medalha")) return corrente(fio) + `<circle cx="${c}" cy="${c + 120}" r="62" fill="url(#metal)"/>` + motivo("estrela", c, c + 120, 34, pedra, true);
-      return corrente(fio) + `<path d="M${c} ${c + 28} v26" stroke="url(#metal)" stroke-width="5"/>` + motivo(m === "liso" ? "pedra" : m, c, c + 105, 58, pedra, cravejado);
+      const curva = fio([200, 230], [c, 640], [600, 230]);
+      const [bx, by] = curva.base;
+      if (nome.includes("riviera")) return corrente(curva.d) + pontos(Array.from({ length: 15 }, (_, i) => curva.em((i + 3) / 20)), 13, "url(#pedra)");
+      const elo = `<path d="M${bx} ${by} v20" stroke="url(#fio)" stroke-width="5"/>`;
+      if (nome.includes("medalha")) return corrente(curva.d) + elo + `<circle cx="${bx}" cy="${by + 82}" r="62" fill="url(#metal)"/>` + motivo("estrela", bx, by + 82, 34, pedra, true);
+      return corrente(curva.d) + elo + pendurado(m === "liso" ? "pedra" : m, bx, by + 18, 72, pedra, cravejado);
     }
     case "anel": {
       let s = `<ellipse cx="${c}" cy="${c + 60}" rx="150" ry="62" fill="none" stroke="url(#metal)" stroke-width="${nome.includes("trama") ? 26 : 18}"/>`;
@@ -139,13 +157,15 @@ function peca(p: Produto): string {
       if (nome.includes("elos")) s += `<ellipse cx="${c}" cy="${c}" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="16" stroke-dasharray="18 10" opacity="0.7"/>`;
       if (cravejado) s += `<ellipse cx="${c}" cy="${c}" rx="220" ry="130" fill="none" stroke="url(#pedra)" stroke-width="${nome.includes("bracelete") ? 12 : 16}" stroke-dasharray="4 14"/>`;
       if (m === "perola") return s + pontos(Array.from({ length: 14 }, (_, i) => { const a = (Math.PI * 2 * i) / 14; return [c + 220 * Math.cos(a), c + 130 * Math.sin(a)] as [number, number]; }), 17, "url(#perola)");
-      if (m !== "liso") s += `<path d="M${c} ${c + 130} v24" stroke="url(#metal)" stroke-width="5"/>` + motivo(m, c, c + 190, 42, pedra, cravejado);
+      if (m !== "liso") s += `<path d="M${c} ${c + 130} v24" stroke="url(#fio)" stroke-width="5"/>` + motivo(m, c, c + 190, 42, pedra, cravejado);
       return s;
     }
     case "conjunto": {
-      const fio = `M190 120 Q${c} ${c + 160} 610 120`;
+      const curva = fio([230, 190], [c, 500], [570, 190]);
+      const [bx, by] = curva.base;
       const pingente = m === "liso" ? "pedra" : m;
-      return corrente(fio, 4) + motivo(pingente, c, c + 30, 52, pedra, cravejado) + [-170, 170].map((dx) => motivo(pingente, c + dx, c + 200, 40, pedra, cravejado)).join("");
+      const brincos = [-160, 160].map((dx) => `<circle cx="${c + dx}" cy="${c + 150}" r="11" fill="url(#metal)"/>${pendurado(pingente, c + dx, c + 158, 40, pedra, cravejado)}`).join("");
+      return corrente(curva.d, 5) + `<path d="M${bx} ${by} v16" stroke="url(#fio)" stroke-width="4"/>` + pendurado(pingente, bx, by + 14, 56, pedra, cravejado) + brincos;
     }
   }
 }
@@ -170,6 +190,8 @@ function svg(p: Produto, vista: number): string {
 <defs>
 ${fundo}
 <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${claro}"/><stop offset="0.45" stop-color="${medio}"/><stop offset="1" stop-color="${escuro}"/></linearGradient>
+<!-- Linha reta vertical tem caixa de largura zero: com gradiente relativo ela some. O fio usa coordenadas absolutas. -->
+<linearGradient id="fio" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${LADO}" y2="0"><stop offset="0" stop-color="${escuro}"/><stop offset="0.5" stop-color="${medio}"/><stop offset="1" stop-color="${escuro}"/></linearGradient>
 <radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
 <radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
 <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="${escuroFundo ? 0.45 : 0.16}"/></filter>
