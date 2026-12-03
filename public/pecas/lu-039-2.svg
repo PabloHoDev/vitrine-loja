@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Bracelete cravejado fino (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M222 372 L224 376 L228 378 L224 380 L222 384 L220 380 L216 378 L220 376Z" fill="#f6e3b0" opacity="0.5"/><path d="M503 494 L505 501 L512 503 L505 505 L503 512 L501 505 L494 503 L501 501Z" fill="#f6e3b0" opacity="0.5"/><path d="M345 646 L347 654 L355 656 L347 658 L345 666 L343 658 L335 656 L343 654Z" fill="#f6e3b0" opacity="0.5"/><path d="M310 392 L312 399 L319 401 L312 403 L310 410 L308 403 L301 401 L308 399Z" fill="#f6e3b0" opacity="0.5"/><path d="M433 317 L435 321 L439 323 L435 325 L433 329 L431 325 L427 323 L431 321Z" fill="#f6e3b0" opacity="0.5"/><path d="M268 271 L270 279 L278 281 L270 283 L268 291 L266 283 L258 281 L266 279Z" fill="#f6e3b0" opacity="0.5"/><path d="M121 583 L123 592 L132 594 L123 596 L121 605 L119 596 L110 594 L119 592Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(-5.6) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="400" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="24" /><ellipse cx="400" cy="400" rx="220" ry="130" fill="none" stroke="url(#pedra)" stroke-width="12" stroke-dasharray="4 14"/></g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Anel gota com pedra verde (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M496 614 L498 618 L502 620 L498 622 L496 626 L494 622 L490 620 L494 618Z" fill="#f6e3b0" opacity="0.5"/><path d="M662 358 L664 367 L673 369 L664 371 L662 380 L660 371 L651 369 L660 367Z" fill="#f6e3b0" opacity="0.5"/><path d="M681 577 L683 582 L688 584 L683 586 L681 591 L679 586 L674 584 L679 582Z" fill="#f6e3b0" opacity="0.5"/><path d="M159 148 L161 156 L169 158 L161 160 L159 168 L157 160 L149 158 L157 156Z" fill="#f6e3b0" opacity="0.5"/><path d="M415 266 L417 272 L423 274 L417 276 L415 282 L413 276 L407 274 L413 272Z" fill="#f6e3b0" opacity="0.5"/><path d="M461 284 L463 290 L469 292 L463 294 L461 300 L459 294 L453 292 L459 290Z" fill="#f6e3b0" opacity="0.5"/><path d="M306 360 L308 368 L316 370 L308 372 L306 380 L304 372 L296 370 L304 368Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(2.8) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="460" rx="150" ry="62" fill="none" stroke="url(#metal)" stroke-width="18"/><path d="M400 309 C416.5 355.2 449.5 381.6 449.5 408 A49.5 49.5 0 0 1 350.5 408 C350.5 381.6 383.5 355.2 400 309Z" fill="#3c8c69" stroke="url(#metal)" stroke-width="7.92"/></g>
+</svg>

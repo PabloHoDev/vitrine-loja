@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Argola com pingente de gota (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M261 97 L263 104 L270 106 L263 108 L261 115 L259 108 L252 106 L259 104Z" fill="#f6e3b0" opacity="0.5"/><path d="M268 58 L270 63 L275 65 L270 67 L268 72 L266 67 L261 65 L266 63Z" fill="#f6e3b0" opacity="0.5"/><path d="M487 658 L489 665 L496 667 L489 669 L487 676 L485 669 L478 667 L485 665Z" fill="#f6e3b0" opacity="0.5"/><path d="M166 619 L168 625 L174 627 L168 629 L166 635 L164 629 L158 627 L164 625Z" fill="#f6e3b0" opacity="0.5"/><path d="M520 488 L522 495 L529 497 L522 499 L520 506 L518 499 L511 497 L518 495Z" fill="#f6e3b0" opacity="0.5"/><path d="M493 421 L495 426 L500 428 L495 430 L493 435 L491 430 L486 428 L491 426Z" fill="#f6e3b0" opacity="0.5"/><path d="M399 522 L401 526 L405 528 L401 530 L399 534 L397 530 L393 528 L397 526Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(8.4) scale(1.4) translate(-400 -400)"><ellipse cx="270" cy="400" rx="86.39999999999999" ry="120" fill="none" stroke="url(#metal)" stroke-width="13"/><path d="M270 516 C278.5 539.8 295.5 553.4 295.5 567 A25.5 25.5 0 0 1 244.5 567 C244.5 553.4 261.5 539.8 270 516Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="4.08"/><ellipse cx="530" cy="400" rx="86.39999999999999" ry="120" fill="none" stroke="url(#metal)" stroke-width="13"/><path d="M530 516 C538.5 539.8 555.5 553.4 555.5 567 A25.5 25.5 0 0 1 504.5 567 C504.5 553.4 521.5 539.8 530 516Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="4.08"/></g>
+</svg>

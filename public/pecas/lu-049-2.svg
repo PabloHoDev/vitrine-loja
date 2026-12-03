@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Brinco ponto de luz, prata 925 (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cdd2d9"/><stop offset="1" stop-color="#7b828d"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M174 461 L176 470 L185 472 L176 474 L174 483 L172 474 L163 472 L172 470Z" fill="#f6e3b0" opacity="0.5"/><path d="M652 97 L654 106 L663 108 L654 110 L652 119 L650 110 L641 108 L650 106Z" fill="#f6e3b0" opacity="0.5"/><path d="M384 670 L386 677 L393 679 L386 681 L384 688 L382 681 L375 679 L382 677Z" fill="#f6e3b0" opacity="0.5"/><path d="M228 334 L230 339 L235 341 L230 343 L228 348 L226 343 L221 341 L226 339Z" fill="#f6e3b0" opacity="0.5"/><path d="M146 602 L148 608 L154 610 L148 612 L146 618 L144 612 L138 610 L144 608Z" fill="#f6e3b0" opacity="0.5"/><path d="M533 138 L535 142 L539 144 L535 146 L533 150 L531 146 L527 144 L531 142Z" fill="#f6e3b0" opacity="0.5"/><path d="M711 576 L713 585 L722 587 L713 589 L711 598 L709 589 L700 587 L709 585Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(1.4) scale(1.4) translate(-400 -400)"><circle cx="290" cy="280" r="16" fill="url(#metal)"/><path d="M290 296 v40" stroke="url(#metal)" stroke-width="6"/><circle cx="290" cy="410" r="48.36" fill="url(#metal)"/><circle cx="290" cy="410" r="35.88" fill="url(#pedra)"/><path d="M275.96 394.4 l9.36 6.24" stroke="#fff" stroke-width="6.24" stroke-linecap="round" opacity="0.9"/><circle cx="510" cy="280" r="16" fill="url(#metal)"/><path d="M510 296 v40" stroke="url(#metal)" stroke-width="6"/><circle cx="510" cy="410" r="48.36" fill="url(#metal)"/><circle cx="510" cy="410" r="35.88" fill="url(#pedra)"/><path d="M495.96 394.4 l9.36 6.24" stroke="#fff" stroke-width="6.24" stroke-linecap="round" opacity="0.9"/></g>
+</svg>

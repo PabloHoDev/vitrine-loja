@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Anel meia aliança cravejado (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M582 572 L584 580 L592 582 L584 584 L582 592 L580 584 L572 582 L580 580Z" fill="#f6e3b0" opacity="0.5"/><path d="M446 691 L448 695 L452 697 L448 699 L446 703 L444 699 L440 697 L444 695Z" fill="#f6e3b0" opacity="0.5"/><path d="M211 387 L213 393 L219 395 L213 397 L211 403 L209 397 L203 395 L209 393Z" fill="#f6e3b0" opacity="0.5"/><path d="M221 261 L223 264 L226 266 L223 268 L221 271 L219 268 L216 266 L219 264Z" fill="#f6e3b0" opacity="0.5"/><path d="M111 391 L113 397 L119 399 L113 401 L111 407 L109 401 L103 399 L109 397Z" fill="#f6e3b0" opacity="0.5"/><path d="M114 670 L116 673 L119 675 L116 677 L114 680 L112 677 L109 675 L112 673Z" fill="#f6e3b0" opacity="0.5"/><path d="M685 87 L687 90 L690 92 L687 94 L685 97 L683 94 L680 92 L683 90Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(1.4) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="460" rx="150" ry="62" fill="none" stroke="url(#metal)" stroke-width="18"/><path d="M280 498 Q400 550 520 498" fill="none" stroke="url(#pedra)" stroke-width="12" stroke-dasharray="4 10" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Brinco coração vazado (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M309 682 L311 690 L319 692 L311 694 L309 702 L307 694 L299 692 L307 690Z" fill="#f6e3b0" opacity="0.5"/><path d="M335 694 L337 702 L345 704 L337 706 L335 714 L333 706 L325 704 L333 702Z" fill="#f6e3b0" opacity="0.5"/><path d="M231 84 L233 91 L240 93 L233 95 L231 102 L229 95 L222 93 L229 91Z" fill="#f6e3b0" opacity="0.5"/><path d="M487 133 L489 139 L495 141 L489 143 L487 149 L485 143 L479 141 L485 139Z" fill="#f6e3b0" opacity="0.5"/><path d="M88 305 L90 311 L96 313 L90 315 L88 321 L86 315 L80 313 L86 311Z" fill="#f6e3b0" opacity="0.5"/><path d="M101 336 L103 340 L107 342 L103 344 L101 348 L99 344 L95 342 L99 340Z" fill="#f6e3b0" opacity="0.5"/><path d="M156 172 L158 180 L166 182 L158 184 L156 192 L154 184 L146 182 L154 180Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(1.4) scale(1.4) translate(-400 -400)"><circle cx="290" cy="280" r="16" fill="url(#metal)"/><path d="M290 296 v40" stroke="url(#metal)" stroke-width="6"/><path d="M290 480.2 C180.8 402.2 235.4 324.2 290 382.7 C344.6 324.2 399.2 402.2 290 480.2Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="9.36"/><circle cx="510" cy="280" r="16" fill="url(#metal)"/><path d="M510 296 v40" stroke="url(#metal)" stroke-width="6"/><path d="M510 480.2 C400.8 402.2 455.4 324.2 510 382.7 C564.6 324.2 619.2 402.2 510 480.2Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="9.36"/></g>
+</svg>

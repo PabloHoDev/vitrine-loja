@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Anel trama dupla (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M477 584 L479 590 L485 592 L479 594 L477 600 L475 594 L469 592 L475 590Z" fill="#f6e3b0" opacity="0.5"/><path d="M209 534 L211 540 L217 542 L211 544 L209 550 L207 544 L201 542 L207 540Z" fill="#f6e3b0" opacity="0.5"/><path d="M271 425 L273 430 L278 432 L273 434 L271 439 L269 434 L264 432 L269 430Z" fill="#f6e3b0" opacity="0.5"/><path d="M328 342 L330 346 L334 348 L330 350 L328 354 L326 350 L322 348 L326 346Z" fill="#f6e3b0" opacity="0.5"/><path d="M560 606 L562 612 L568 614 L562 616 L560 622 L558 616 L552 614 L558 612Z" fill="#f6e3b0" opacity="0.5"/><path d="M499 249 L501 253 L505 255 L501 257 L499 261 L497 257 L493 255 L497 253Z" fill="#f6e3b0" opacity="0.5"/><path d="M715 183 L717 189 L723 191 L717 193 L715 199 L713 193 L707 191 L713 189Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(0.0) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="460" rx="150" ry="62" fill="none" stroke="url(#metal)" stroke-width="26"/><ellipse cx="400" cy="460" rx="150" ry="62" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="8" stroke-dasharray="14 10"/><circle cx="400" cy="375" r="40.92" fill="url(#metal)"/><circle cx="400" cy="375" r="30.360000000000003" fill="url(#pedra)"/><path d="M388.12 361.8 l7.92 5.28" stroke="#fff" stroke-width="5.28" stroke-linecap="round" opacity="0.9"/></g>
+</svg>

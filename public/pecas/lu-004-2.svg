@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Brinco pérola com halo cravejado (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M658 356 L660 364 L668 366 L660 368 L658 376 L656 368 L648 366 L656 364Z" fill="#f6e3b0" opacity="0.5"/><path d="M470 316 L472 320 L476 322 L472 324 L470 328 L468 324 L464 322 L468 320Z" fill="#f6e3b0" opacity="0.5"/><path d="M178 573 L180 580 L187 582 L180 584 L178 591 L176 584 L169 582 L176 580Z" fill="#f6e3b0" opacity="0.5"/><path d="M353 179 L355 184 L360 186 L355 188 L353 193 L351 188 L346 186 L351 184Z" fill="#f6e3b0" opacity="0.5"/><path d="M488 446 L490 451 L495 453 L490 455 L488 460 L486 455 L481 453 L486 451Z" fill="#f6e3b0" opacity="0.5"/><path d="M369 496 L371 504 L379 506 L371 508 L369 516 L367 508 L359 506 L367 504Z" fill="#f6e3b0" opacity="0.5"/><path d="M468 350 L470 354 L474 356 L470 358 L468 362 L466 358 L462 356 L466 354Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(2.8) scale(1.4) translate(-400 -400)"><circle cx="290" cy="280" r="16" fill="url(#metal)"/><path d="M290 296 v40" stroke="url(#metal)" stroke-width="6"/><circle cx="290" cy="410" r="58.5" fill="url(#perola)"/><circle cx="290" cy="410" r="74.1" fill="none" stroke="url(#pedra)" stroke-width="14.04" stroke-dasharray="9.36 7.800000000000001"/><circle cx="510" cy="280" r="16" fill="url(#metal)"/><path d="M510 296 v40" stroke="url(#metal)" stroke-width="6"/><circle cx="510" cy="410" r="58.5" fill="url(#perola)"/><circle cx="510" cy="410" r="74.1" fill="none" stroke="url(#pedra)" stroke-width="14.04" stroke-dasharray="9.36 7.800000000000001"/></g>
+</svg>

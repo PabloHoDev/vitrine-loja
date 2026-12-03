@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Argola tubo larga (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M280 127 L282 132 L287 134 L282 136 L280 141 L278 136 L273 134 L278 132Z" fill="#f6e3b0" opacity="0.5"/><path d="M721 642 L723 646 L727 648 L723 650 L721 654 L719 650 L715 648 L719 646Z" fill="#f6e3b0" opacity="0.5"/><path d="M710 366 L712 369 L715 371 L712 373 L710 376 L708 373 L705 371 L708 369Z" fill="#f6e3b0" opacity="0.5"/><path d="M218 95 L220 103 L228 105 L220 107 L218 115 L216 107 L208 105 L216 103Z" fill="#f6e3b0" opacity="0.5"/><path d="M83 566 L85 569 L88 571 L85 573 L83 576 L81 573 L78 571 L81 569Z" fill="#f6e3b0" opacity="0.5"/><path d="M421 279 L423 286 L430 288 L423 290 L421 297 L419 290 L412 288 L419 286Z" fill="#f6e3b0" opacity="0.5"/><path d="M253 621 L255 628 L262 630 L255 632 L253 639 L251 632 L244 630 L251 628Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(-7.0) scale(1.4) translate(-400 -400)"><ellipse cx="270" cy="400" rx="86.39999999999999" ry="120" fill="none" stroke="url(#metal)" stroke-width="22"/><ellipse cx="530" cy="400" rx="86.39999999999999" ry="120" fill="none" stroke="url(#metal)" stroke-width="22"/></g>
+</svg>

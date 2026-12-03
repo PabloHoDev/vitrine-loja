@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Segredos e anotações locais
+.env*
+*.local.md
+
+# Planilhas de custo e margem nunca entram no repositório
+*.xlsx
+*.xls

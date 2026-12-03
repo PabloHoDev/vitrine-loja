@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Pulseira com pingente de lua (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M430 680 L432 684 L436 686 L432 688 L430 692 L428 688 L424 686 L428 684Z" fill="#f6e3b0" opacity="0.5"/><path d="M651 695 L653 699 L657 701 L653 703 L651 707 L649 703 L645 701 L649 699Z" fill="#f6e3b0" opacity="0.5"/><path d="M591 355 L593 359 L597 361 L593 363 L591 367 L589 363 L585 361 L589 359Z" fill="#f6e3b0" opacity="0.5"/><path d="M124 561 L126 568 L133 570 L126 572 L124 579 L122 572 L115 570 L122 568Z" fill="#f6e3b0" opacity="0.5"/><path d="M715 299 L717 303 L721 305 L717 307 L715 311 L713 307 L709 305 L713 303Z" fill="#f6e3b0" opacity="0.5"/><path d="M470 719 L472 722 L475 724 L472 726 L470 729 L468 726 L465 724 L468 722Z" fill="#f6e3b0" opacity="0.5"/><path d="M574 665 L576 673 L584 675 L576 677 L574 685 L572 677 L564 675 L572 673Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(7.0) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="400" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="8" /><path d="M400 530 v24" stroke="url(#metal)" stroke-width="5"/><path d="M412.6 550.1 A42 42 0 1 0 412.6 629.9 A32.76 32.76 0 1 1 412.6 550.1Z" fill="url(#metal)"/></g>
+</svg>

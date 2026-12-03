@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+/* Paleta do Ateliê Lume (marca fictícia): azul-noite, latão e papel.
+   Contraste conferido (WCAG AA): `tinta` e `destaque-texto` servem para texto;
+   `destaque` e `linha` são só decorativos (filetes, bordas, ícones). Não usar cores fora daqui. */
+@theme {
+  --color-fundo: #faf8f4;
+  --color-superficie: #efe9df;
+  --color-tinta: #1d2635;
+  --color-tinta-forte: #33476a;
+  --color-destaque: #c4933f;
+  --color-destaque-texto: #85561a;
+  --color-linha: #c8b68c;
+  --color-foco: #2c6cb0;
+
+  --font-serif: var(--fonte-titulos), Georgia, serif;
+  --font-sans: var(--fonte-texto), system-ui, sans-serif;
+
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+body {
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Nas faixas escuras o azul de foco some: lá o contorno fica claro. */
+.bg-tinta :focus-visible {
+  outline-color: var(--color-fundo);
+}
+
+/* ---------- Movimento ----------
+   Tudo em CSS e sem esconder conteúdo: quem não tem suporte ou desligou animações vê a página parada e completa. */
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes deslizar-painel {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes faixa-rolar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes palavra-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes selo-pulsar {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes carrinho-balancar {
+  30% {
+    transform: translateX(3px);
+  }
+  65% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes aro-whatsapp {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes subir-devagar {
+  to {
+    transform: translateY(-7rem);
+  }
+}
+
+@keyframes barra-progresso {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Troca de página e entrada ao carregar */
+.pagina {
+  animation: aparecer 0.45s var(--ease-suave) both;
+}
+
+.entrar {
+  animation: surgir 0.8s var(--ease-suave) both;
+  animation-delay: var(--atraso, 0s);
+}
+
+/* Grade que acabou de trocar de conteúdo (abas, filtro, ordenação) */
+.grade-viva > * {
+  animation: surgir 0.55s var(--ease-suave) both;
+}
+.grade-viva > :nth-child(4n + 2) {
+  animation-delay: 0.05s;
+}
+.grade-viva > :nth-child(4n + 3) {
+  animation-delay: 0.1s;
+}
+.grade-viva > :nth-child(4n) {
+  animation-delay: 0.15s;
+}
+
+/* Painel do carrinho */
+.painel-carrinho[open] {
+  animation: deslizar-painel 0.4s var(--ease-suave);
+}
+.painel-carrinho[open]::backdrop {
+  animation: aparecer 0.3s ease;
+}
+
+/* Faixa rolante */
+.faixa {
+  overflow: hidden;
+}
+.faixa-trilho {
+  display: flex;
+  width: max-content;
+  animation: faixa-rolar 38s linear infinite;
+}
+.faixa:hover .faixa-trilho {
+  animation-play-state: paused;
+}
+
+.palavra-giro {
+  display: inline-block;
+  animation: palavra-entrar 0.6s var(--ease-suave) both;
+}
+
+.foto-entrar {
+  animation: aparecer 0.5s ease both;
+}
+
+.selo-pulso {
+  animation: selo-pulsar 0.35s var(--ease-suave);
+}
+
+.carrinho-balanco {
+  animation: carrinho-balancar 0.5s var(--ease-suave);
+}
+
+/* Painel da busca */
+.painel-busca[open] {
+  animation: surgir 0.35s var(--ease-suave);
+}
+.painel-busca[open]::backdrop {
+  animation: aparecer 0.3s ease;
+}
+
+/* Aro do botão do WhatsApp: chama atenção por alguns segundos e para */
+.aro-whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-tinta-forte);
+  z-index: -1;
+  animation: aro-whatsapp 2s ease-out 1.5s 4 both;
+}
+
+/* Bloco de categoria: a cor da marca sobe por trás do texto */
+.bloco-categoria {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s var(--ease-suave);
+}
+.bloco-categoria::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-tinta);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s var(--ease-suave);
+}
+@media (hover: hover) {
+  .bloco-categoria:hover {
+    color: var(--color-fundo);
+  }
+  .bloco-categoria:hover::before {
+    transform: scaleY(1);
+  }
+}
+.bloco-categoria:focus-visible {
+  color: var(--color-fundo);
+}
+.bloco-categoria:focus-visible::before {
+  transform: scaleY(1);
+}
+
+/* Barra de leitura: só existe onde o navegador acompanha a rolagem */
+.barra-leitura {
+  display: none;
+}
+
+/* Rolagem: a página ganha vida ao descer, sem JavaScript */
+@supports (animation-timeline: view()) {
+  .revelar,
+  .revelar-grupo > * {
+    animation: surgir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  .revelar-grupo > :nth-child(4n + 2) {
+    animation-range: entry 5% entry 45%;
+  }
+  .revelar-grupo > :nth-child(4n + 3) {
+    animation-range: entry 10% entry 50%;
+  }
+  .revelar-grupo > :nth-child(4n) {
+    animation-range: entry 15% entry 55%;
+  }
+
+  .linha-capitulos {
+    animation: barra-progresso linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 50%;
+    transform-origin: left;
+  }
+
+  .monograma-fundo {
+    animation: subir-devagar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  .barra-leitura {
+    display: block;
+    transform-origin: left;
+    animation: barra-progresso linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .faixa-trilho {
+    width: auto;
+    justify-content: center;
+  }
+  .faixa-trilho > :nth-child(2) {
+    display: none;
+  }
+}

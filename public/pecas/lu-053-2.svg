@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Pulseira elos finos, prata 925 (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cdd2d9"/><stop offset="1" stop-color="#7b828d"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M70 473 L72 480 L79 482 L72 484 L70 491 L68 484 L61 482 L68 480Z" fill="#f6e3b0" opacity="0.5"/><path d="M519 500 L521 507 L528 509 L521 511 L519 518 L517 511 L510 509 L517 507Z" fill="#f6e3b0" opacity="0.5"/><path d="M319 634 L321 637 L324 639 L321 641 L319 644 L317 641 L314 639 L317 637Z" fill="#f6e3b0" opacity="0.5"/><path d="M642 214 L644 220 L650 222 L644 224 L642 230 L640 224 L634 222 L640 220Z" fill="#f6e3b0" opacity="0.5"/><path d="M260 553 L262 556 L265 558 L262 560 L260 563 L258 560 L255 558 L258 556Z" fill="#f6e3b0" opacity="0.5"/><path d="M200 312 L202 318 L208 320 L202 322 L200 328 L198 322 L192 320 L198 318Z" fill="#f6e3b0" opacity="0.5"/><path d="M589 288 L591 295 L598 297 L591 299 L589 306 L587 299 L580 297 L587 295Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(0.0) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="400" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="8" /><ellipse cx="400" cy="400" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="16" stroke-dasharray="18 10" opacity="0.7"/></g>
+</svg>

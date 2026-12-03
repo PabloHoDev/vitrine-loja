@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Conjunto coração (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M448 708 L450 712 L454 714 L450 716 L448 720 L446 716 L442 714 L446 712Z" fill="#f6e3b0" opacity="0.5"/><path d="M240 605 L242 614 L251 616 L242 618 L240 627 L238 618 L229 616 L238 614Z" fill="#f6e3b0" opacity="0.5"/><path d="M485 202 L487 207 L492 209 L487 211 L485 216 L483 211 L478 209 L483 207Z" fill="#f6e3b0" opacity="0.5"/><path d="M575 551 L577 557 L583 559 L577 561 L575 567 L573 561 L567 559 L573 557Z" fill="#f6e3b0" opacity="0.5"/><path d="M363 245 L365 250 L370 252 L365 254 L363 259 L361 254 L356 252 L361 250Z" fill="#f6e3b0" opacity="0.5"/><path d="M188 639 L190 644 L195 646 L190 648 L188 653 L186 648 L181 646 L186 644Z" fill="#f6e3b0" opacity="0.5"/><path d="M550 199 L552 204 L557 206 L552 208 L550 213 L548 208 L543 206 L548 204Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(-8.4) scale(1.4) translate(-400 -400)"><path d="M190 120 Q400 560 610 120" fill="none" stroke="url(#metal)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M190 120 Q400 560 610 120" fill="none" stroke="url(#metal)" stroke-width="1.6" opacity="0.8"/><path d="M400 476.8 C327.2 424.8 363.6 372.8 400 411.8 C436.4 372.8 472.8 424.8 400 476.8Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="6.24"/><path d="M230 636 C174 596 202 556 230 586 C258 556 286 596 230 636Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="4.8"/><path d="M570 636 C514 596 542 556 570 586 C598 556 626 596 570 636Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="4.8"/></g>
+</svg>

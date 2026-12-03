@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Pulseira com pingente de estrela (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M553 696 L555 702 L561 704 L555 706 L553 712 L551 706 L545 704 L551 702Z" fill="#f6e3b0" opacity="0.5"/><path d="M477 163 L479 166 L482 168 L479 170 L477 173 L475 170 L472 168 L475 166Z" fill="#f6e3b0" opacity="0.5"/><path d="M690 415 L692 420 L697 422 L692 424 L690 429 L688 424 L683 422 L688 420Z" fill="#f6e3b0" opacity="0.5"/><path d="M294 633 L296 642 L305 644 L296 646 L294 655 L292 646 L283 644 L292 642Z" fill="#f6e3b0" opacity="0.5"/><path d="M234 687 L236 693 L242 695 L236 697 L234 703 L232 697 L226 695 L232 693Z" fill="#f6e3b0" opacity="0.5"/><path d="M284 477 L286 486 L295 488 L286 490 L284 499 L282 490 L273 488 L282 486Z" fill="#f6e3b0" opacity="0.5"/><path d="M535 193 L537 201 L545 203 L537 205 L535 213 L533 205 L525 203 L533 201Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(-7.0) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="400" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="8" /><path d="M400 530 v24" stroke="url(#metal)" stroke-width="5"/><polygon points="400.0,548.0 410.4,575.7 439.9,577.0 416.8,595.5 424.7,624.0 400.0,607.6 375.3,624.0 383.2,595.5 360.1,577.0 389.6,575.7" fill="url(#metal)" stroke="url(#metal)" stroke-width="4.2" stroke-linejoin="round"/></g>
+</svg>

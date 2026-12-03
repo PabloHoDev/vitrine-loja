@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Anel coração cravejado (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M251 246 L253 254 L261 256 L253 258 L251 266 L249 258 L241 256 L249 254Z" fill="#f6e3b0" opacity="0.5"/><path d="M581 307 L583 313 L589 315 L583 317 L581 323 L579 317 L573 315 L579 313Z" fill="#f6e3b0" opacity="0.5"/><path d="M158 346 L160 355 L169 357 L160 359 L158 368 L156 359 L147 357 L156 355Z" fill="#f6e3b0" opacity="0.5"/><path d="M217 193 L219 201 L227 203 L219 205 L217 213 L215 205 L207 203 L215 201Z" fill="#f6e3b0" opacity="0.5"/><path d="M411 103 L413 110 L420 112 L413 114 L411 121 L409 114 L402 112 L409 110Z" fill="#f6e3b0" opacity="0.5"/><path d="M522 619 L524 624 L529 626 L524 628 L522 633 L520 628 L515 626 L520 624Z" fill="#f6e3b0" opacity="0.5"/><path d="M528 298 L530 302 L534 304 L530 306 L528 310 L526 306 L522 304 L526 302Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(2.8) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="460" rx="150" ry="62" fill="none" stroke="url(#metal)" stroke-width="18"/><path d="M400 434.4 C307.6 368.4 353.8 302.4 400 351.9 C446.2 302.4 492.4 368.4 400 434.4Z" fill="url(#pedra)" stroke="url(#metal)" stroke-width="7.92"/></g>
+</svg>

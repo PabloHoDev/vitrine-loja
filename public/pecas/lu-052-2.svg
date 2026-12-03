@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>Anel liso, prata 925 (ilustração)</title>
+<defs>
+<radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cdd2d9"/><stop offset="1" stop-color="#7b828d"/></linearGradient>
+<radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
+<radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#fundo)"/>
+<path d="M401 118 L403 126 L411 128 L403 130 L401 138 L399 130 L391 128 L399 126Z" fill="#f6e3b0" opacity="0.5"/><path d="M605 533 L607 539 L613 541 L607 543 L605 549 L603 543 L597 541 L603 539Z" fill="#f6e3b0" opacity="0.5"/><path d="M357 343 L359 346 L362 348 L359 350 L357 353 L355 350 L352 348 L355 346Z" fill="#f6e3b0" opacity="0.5"/><path d="M664 704 L666 710 L672 712 L666 714 L664 720 L662 714 L656 712 L662 710Z" fill="#f6e3b0" opacity="0.5"/><path d="M174 662 L176 671 L185 673 L176 675 L174 684 L172 675 L163 673 L172 671Z" fill="#f6e3b0" opacity="0.5"/><path d="M207 243 L209 249 L215 251 L209 253 L207 259 L205 253 L199 251 L205 249Z" fill="#f6e3b0" opacity="0.5"/><path d="M673 284 L675 291 L682 293 L675 295 L673 302 L671 295 L664 293 L671 291Z" fill="#f6e3b0" opacity="0.5"/>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(-1.4) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="460" rx="150" ry="62" fill="none" stroke="url(#metal)" stroke-width="18"/><circle cx="400" cy="375" r="40.92" fill="url(#metal)"/><circle cx="400" cy="375" r="30.360000000000003" fill="url(#pedra)"/><path d="M388.12 361.8 l7.92 5.28" stroke="#fff" stroke-width="5.28" stroke-linecap="round" opacity="0.9"/></g>
+</svg>
