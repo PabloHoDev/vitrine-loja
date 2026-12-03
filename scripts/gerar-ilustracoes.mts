@@ -4,6 +4,7 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { produtos, type Produto } from "../src/data/produtos.ts";
+import { escaparXml } from "../src/lib/xml.ts";
 
 const PASTA = join(import.meta.dirname, "..", "public", "pecas");
 const LADO = 800;
@@ -165,7 +166,7 @@ function svg(p: Produto, vista: number): string {
     : "";
   const escala = vista === 2 ? 1.4 : 1.3;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LADO} ${LADO}" width="${LADO}" height="${LADO}" role="img">
-<title>${p.nome} (ilustração)</title>
+<title>${escaparXml(p.nome)} (ilustração)</title>
 <defs>
 ${fundo}
 <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${claro}"/><stop offset="0.45" stop-color="${medio}"/><stop offset="1" stop-color="${escuro}"/></linearGradient>

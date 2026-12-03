@@ -1,0 +1,6 @@
+# Fim de linha LF no repositório e na cópia local, em qualquer sistema: evita diff falso
+# nas ilustrações geradas e em arquivos editados no Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary

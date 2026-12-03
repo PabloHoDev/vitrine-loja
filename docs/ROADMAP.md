@@ -15,6 +15,7 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 |---|---|---|
 | V1 | Base limpa: código, marca fictícia, catálogo de demonstração, ilustrações, CI e licença | ✅ |
 | A1 | Abertura pública: varredura, histórico novo, README "em construção", CONTRIBUTING, SECURITY, templates, Gitleaks e actions por SHA | 🔄 em revisão |
+| C1 | Endurecimento pós-auditoria: nome da peça escapado no SVG, `next` mínimo 16.4.6 | 🔄 em revisão |
 | V2 | Identidade visual: refinar ilustrações e monograma, ícones (Apple, manifest), imagem de compartilhamento | ⏳ |
 | V3 | Conteúdo e SEO: aviso de loja fictícia, textos, metadados, `robots`/`sitemap` para quando estiver no ar | ⏳ |
 | V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | ⏳ |
@@ -48,6 +49,16 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 - [x] `README.md` final com selo "em construção", exemplos com o prefixo `LU-` e a integração marcada como planejada
 - [x] `CONTRIBUTING.md`, `SECURITY.md`, template de PR e de issue
 - [x] CI: job do Gitleaks e actions fixadas por SHA
+
+### C1 · Endurecimento pós-auditoria
+
+Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. Correções dos reforços de código:
+
+- [x] `escaparXml` (`src/lib/xml.ts`, com teste) no `<title>` das ilustrações: na V7 os nomes virão da API da gestão
+- [x] `next` com mínimo `^16.4.6` no `package.json` (o lockfile já estava na 16.4.6)
+- [x] `.gitattributes` com fim de linha LF: acaba com o diff falso das ilustrações no Windows
+- [ ] V3: faixa de loja fictícia e link do Instagram sem perfil de terceiros
+- [ ] V5: hashes no lugar de `'unsafe-inline'` na CSP e conferência do HSTS no ar
 
 ## Determinado
 
