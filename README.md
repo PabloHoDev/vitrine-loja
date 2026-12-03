@@ -1,18 +1,7 @@
-<!--
-  README do repositório público da vitrine genérica (plano: plano-portfolio.md, P7 e P8).
-  Antes de publicar, trocar os marcadores:
-    [NOME DA LOJA]      marca fictícia, a mesma da gestão (P0)
-    [USUARIO]           conta do GitHub
-    [URL DA VITRINE]    endereço na Vercel (P7)
-    docs/prints/*.png   prints do computador e do celular (P7)
-  Seções que dependem de etapas futuras: CI e selo (P7, a origem ainda não tem workflow),
-  "Catálogo vindo da gestão" (P8). Sem a P8, tirar essa seção e o item dela em "Decisões técnicas".
-  Apagar este comentário ao publicar.
--->
-
 # Vitrine online com pedido pelo WhatsApp
 
-[![CI](https://github.com/[USUARIO]/vitrine-loja/actions/workflows/ci.yml/badge.svg)](https://github.com/[USUARIO]/vitrine-loja/actions/workflows/ci.yml)
+[![CI](https://github.com/PabloHoDev/vitrine-loja/actions/workflows/ci.yml/badge.svg)](https://github.com/PabloHoDev/vitrine-loja/actions/workflows/ci.yml)
+![Status: em construção](https://img.shields.io/badge/status-em%20constru%C3%A7%C3%A3o-orange)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
 ![Tailwind 4](https://img.shields.io/badge/Tailwind-4-06B6D4)
@@ -24,22 +13,20 @@ Mostruário online para a loja que vende pelo WhatsApp e pelo Instagram. A clien
 carrinho e envia o pedido pronto numa mensagem. A loja recebe o pedido com um link que **confere os valores pelo
 catálogo**, mesmo que a mensagem tenha sido editada.
 
-Esta é a versão genérica, com a marca fictícia **[NOME DA LOJA]** e produtos inventados, de um site feito para uma
+Esta é a versão genérica, com a marca fictícia **Ateliê Lume** e produtos inventados, de um site feito para uma
 loja real de semijoias. É a parte pública do sistema: a gestão da loja (vendas, estoque, caixa) está em
-[`gestao-comercio`](https://github.com/[USUARIO]/gestao-comercio).
+[`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio).
 
-**▶ Ver no ar:** [URL DA VITRINE]
-
-| Computador | Celular |
-|---|---|
-| ![Página inicial no computador](docs/prints/inicio-computador.png) | ![Carrinho no celular](docs/prints/carrinho-celular.png) |
+> 🚧 **Em construção.** O site, o carrinho, o pedido pelo WhatsApp e a conferência já funcionam, com testes e CI.
+> Ainda faltam o refinamento visual, o site no ar, os prints e a integração com a gestão. O andamento de cada
+> etapa está no [roadmap](docs/ROADMAP.md).
 
 ## O que o site faz
 
 | Recurso | Como funciona |
 |---|---|
 | **Catálogo por categoria** | Brincos, colares, anéis, pulseiras e outras, cada peça com página própria e galeria de fotos |
-| **Busca** | Ignora acento e maiúscula, e acha por nome, referência, categoria ou tom (`anel coracao`, `AA-012`, `prata`) |
+| **Busca** | Ignora acento e maiúscula, e acha por nome, referência, categoria ou tom (`anel coracao`, `LU-012`, `prata`) |
 | **Preço no Pix e no cartão** | O preço do cartão já inclui a taxa; parcelamento sem juros com limite pelo valor da compra |
 | **Carrinho** | Fica salvo no aparelho da cliente, sem cadastro e sem login |
 | **Pedido pelo WhatsApp** | O carrinho vira uma mensagem pronta, com as peças, os totais e o link de conferência |
@@ -54,7 +41,7 @@ loja real de semijoias. É a parte pública do sistema: a gestão da loja (venda
 - **Sem backend de pedidos: o WhatsApp é o checkout.** É onde a loja já atende. O site entrega o pedido montado
   e não guarda dado nenhum da cliente.
 - **O link de conferência não confia na mensagem.** A cliente pode editar o texto antes de enviar, então o link
-  leva só referência e quantidade (`/conferir/#AA-003x1.AA-014x2`), e o site recalcula tudo pelo catálogo. Link
+  leva só referência e quantidade (`/conferir/#LU-003x1.LU-014x2`), e o site recalcula tudo pelo catálogo. Link
   alterado, peça inexistente ou quantidade fora do limite são recusados.
 - **Privacidade por construção.** O pedido vai depois do `#` no endereço, parte que o navegador nunca envia ao
   servidor. O link não leva nome nem telefone.
@@ -62,9 +49,9 @@ loja real de semijoias. É a parte pública do sistema: a gestão da loja (venda
   que pareça legítima.
 - **Regras isoladas e testadas.** Carrinho, preços, parcelamento, busca, conferência e montagem da mensagem são
   funções puras em `src/lib`, cada uma com o seu teste.
-- **Catálogo vindo da gestão.** Na hora do build, o site lê o catálogo público da
-  [`gestao-comercio`](https://github.com/[USUARIO]/gestao-comercio): o que a loja cadastra lá aparece aqui, com o
-  estoque. A leitura é no build porque o site é estático.
+- **Catálogo vindo da gestão (planejado, etapa V7).** Na hora do build, o site vai ler o catálogo público da
+  [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio): o que a loja cadastra lá aparece aqui, com
+  o estoque. A leitura é no build porque o site é estático.
 
 ## Segurança
 
@@ -82,6 +69,7 @@ Cabeçalhos definidos em `vercel.json`:
 | Linguagem | TypeScript |
 | Estilo | Tailwind CSS 4, tokens da marca em `src/app/globals.css` |
 | Testes | Vitest |
+| Qualidade | GitHub Actions: auditoria de dependências, typecheck, testes, build, Gitleaks |
 | Hospedagem | Vercel (funciona em qualquer hospedagem estática) |
 
 ## Rodar na sua máquina
@@ -111,11 +99,12 @@ public/             logo e fotos das peças
 
 ## Como foi feito
 
-Desenvolvido em etapas, com Pull Request e CI (typecheck, testes e build) antes de cada merge. O projeto teve
+Desenvolvido em etapas, com Pull Request e CI (typecheck, testes e build) antes de cada merge; o fluxo está em
+[`CONTRIBUTING.md`](CONTRIBUTING.md) e falhas de segurança se relatam como em [`SECURITY.md`](SECURITY.md). O projeto teve
 apoio de IA (Claude Code); as regras do repositório estão no `CLAUDE.md`.
 
 Faz parte do portfólio da [CrowStack](https://crowstack.com.br), junto com a
-[gestão da loja](https://github.com/[USUARIO]/gestao-comercio).
+[gestão da loja](https://github.com/PabloHoDev/gestao-comercio).
 
 ## Licença
 
