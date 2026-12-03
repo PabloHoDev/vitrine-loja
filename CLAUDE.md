@@ -23,6 +23,8 @@ Responda sempre em português do Brasil.
 - `src/data/`: departamentos, categorias, produtos e dicas.
 - `src/lib/`: regras puras, cada uma com o seu teste: carrinho, moeda, busca, WhatsApp e conferência do pedido.
 - `scripts/gerar-ilustracoes.mts`: desenha as peças em SVG a partir da categoria e do nome.
+- `src/og/`: arte das imagens geradas no build (compartilhamento do site e de cada peça, ícone da Apple), com as
+  fontes TTF e as licenças OFL em `src/og/fontes/`. Texto que entra num SVG gerado passa por `escaparXml`.
 
 ## Regras técnicas
 

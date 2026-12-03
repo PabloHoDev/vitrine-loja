@@ -22,6 +22,9 @@ const texto = Manrope({
 });
 
 export const metadata: Metadata = {
+  // Base dos endereços absolutos das imagens de compartilhamento.
+  metadataBase: new URL(site.url),
+  openGraph: { siteName: site.nome, locale: "pt_BR", type: "website" },
   title: {
     default: `${site.nome} | ${site.descritor}`,
     template: `%s | ${site.nome}`,

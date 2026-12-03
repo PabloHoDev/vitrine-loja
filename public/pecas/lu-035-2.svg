@@ -3,11 +3,13 @@
 <defs>
 <radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#33476a"/><stop offset="1" stop-color="#141b27"/></radialGradient>
 <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset="0.45" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
+<!-- Linha reta vertical tem caixa de largura zero: com gradiente relativo ela some. O fio usa coordenadas absolutas. -->
+<linearGradient id="fio" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0"><stop offset="0" stop-color="#8f6422"/><stop offset="0.5" stop-color="#d9a94e"/><stop offset="1" stop-color="#8f6422"/></linearGradient>
 <radialGradient id="pedra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e3ecfa"/><stop offset="1" stop-color="#a9b9d6"/></radialGradient>
 <radialGradient id="perola" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.7" stop-color="#efe4cf"/><stop offset="1" stop-color="#c9b896"/></radialGradient>
 <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
 </defs>
 <rect width="800" height="800" fill="url(#fundo)"/>
 <path d="M184 313 L186 320 L193 322 L186 324 L184 331 L182 324 L175 322 L182 320Z" fill="#f6e3b0" opacity="0.5"/><path d="M182 590 L184 596 L190 598 L184 600 L182 606 L180 600 L174 598 L180 596Z" fill="#f6e3b0" opacity="0.5"/><path d="M226 230 L228 238 L236 240 L228 242 L226 250 L224 242 L216 240 L224 238Z" fill="#f6e3b0" opacity="0.5"/><path d="M708 329 L710 334 L715 336 L710 338 L708 343 L706 338 L701 336 L706 334Z" fill="#f6e3b0" opacity="0.5"/><path d="M671 479 L673 482 L676 484 L673 486 L671 489 L669 486 L666 484 L669 482Z" fill="#f6e3b0" opacity="0.5"/><path d="M292 415 L294 424 L303 426 L294 428 L292 437 L290 428 L281 426 L290 424Z" fill="#f6e3b0" opacity="0.5"/><path d="M70 91 L72 94 L75 96 L72 98 L70 101 L68 98 L65 96 L68 94Z" fill="#f6e3b0" opacity="0.5"/>
-<g filter="url(#sombra)" transform="translate(400 400) rotate(7.0) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="400" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="8" /><path d="M400 530 v24" stroke="url(#metal)" stroke-width="5"/><path d="M400 627.8 C341.2 585.8 370.6 543.8 400 575.3 C429.4 543.8 458.8 585.8 400 627.8Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="5.04"/></g>
+<g filter="url(#sombra)" transform="translate(400 400) rotate(7.0) scale(1.4) translate(-400 -400)"><ellipse cx="400" cy="400" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="8" /><path d="M400 530 v24" stroke="url(#fio)" stroke-width="5"/><path d="M400 627.8 C341.2 585.8 370.6 543.8 400 575.3 C429.4 543.8 458.8 585.8 400 627.8Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="5.04"/></g>
 </svg>
