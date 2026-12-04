@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GradePecas } from "@/components/GradePecas";
 import { site } from "@/config/site";
-import { categorias } from "@/data/departamentos";
+import { categorias, linkCategoria } from "@/data/departamentos";
 import { produtosDisponiveis } from "@/data/produtos";
 
 type Props = { params: Promise<{ categoria: string }> };
@@ -18,7 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { categoria } = await params;
   const atual = categorias.find((c) => c.slug === categoria);
   if (!atual) return {};
-  return { title: atual.nome, description: `${atual.nome}: ${atual.slug === "prata" ? "peças femininas" : "semijoias femininas"} ${site.marca.de}, com pedido pelo WhatsApp.` };
+  return {
+    title: atual.nome,
+    description: `${atual.nome}: ${atual.slug === "prata" ? "peças femininas" : "semijoias femininas"} ${site.marca.de}, com pedido pelo WhatsApp.`,
+    alternates: { canonical: `${linkCategoria(atual)}/` },
+  };
 }
 
 export default async function PaginaCategoria({ params }: Props) {

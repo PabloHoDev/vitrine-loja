@@ -1,6 +1,7 @@
 import { IconeInstagram, IconeWhatsapp } from "@/components/Icones";
 import { Monograma } from "@/components/Monograma";
 import { site } from "@/config/site";
+import { linkInstagram } from "@/lib/instagram";
 import { linkWhatsapp, mensagemGeral } from "@/lib/whatsapp";
 
 export function Rodape() {
@@ -17,12 +18,14 @@ export function Rodape() {
             {site.whatsappExibicao}
           </a>
         </li>
-        <li>
-          <a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 underline-offset-4 hover:underline">
-            <IconeInstagram className="size-4" />
-            @{site.instagram}
-          </a>
-        </li>
+        {site.instagram && (
+          <li>
+            <a href={linkInstagram(site.instagram)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 underline-offset-4 hover:underline">
+              <IconeInstagram className="size-4" />
+              @{site.instagram}
+            </a>
+          </li>
+        )}
         <li>{site.cidade}</li>
       </ul>
       <p className="mt-4 text-sm font-light">{site.pagamento}</p>

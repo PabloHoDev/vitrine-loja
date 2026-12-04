@@ -1,8 +1,9 @@
 import { IconeInstagram } from "@/components/Icones";
 import { site } from "@/config/site";
 import { assuntosDoBlog } from "@/data/dicas";
+import { linkInstagram } from "@/lib/instagram";
 
-// Aviso do blog que ainda vai existir. Sem data prometida: enquanto isso, o conteúdo sai no Instagram.
+// Aviso do blog que ainda vai existir. Sem data prometida. Se a loja tiver Instagram, o convite aponta para lá.
 export function EmBreveBlog({ fundo = "claro" }: { fundo?: "claro" | "superficie" }) {
   return (
     <section id="em-breve" aria-labelledby="titulo-em-breve" className={`scroll-mt-28 px-4 py-16 ${fundo === "superficie" ? "bg-superficie" : "bg-fundo"}`}>
@@ -23,17 +24,19 @@ export function EmBreveBlog({ fundo = "claro" }: { fundo?: "claro" | "superficie
             </li>
           ))}
         </ul>
-        <div className="revelar mt-10 text-center">
-          <a
-            href={`https://www.instagram.com/${site.instagram}/`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-sm border border-tinta px-6 py-3 text-xs tracking-wider uppercase transition duration-300 hover:bg-tinta hover:text-fundo"
-          >
-            <IconeInstagram className="size-4" />
-            Enquanto isso, no Instagram
-          </a>
-        </div>
+        {site.instagram && (
+          <div className="revelar mt-10 text-center">
+            <a
+              href={linkInstagram(site.instagram)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm border border-tinta px-6 py-3 text-xs tracking-wider uppercase transition duration-300 hover:bg-tinta hover:text-fundo"
+            >
+              <IconeInstagram className="size-4" />
+              Enquanto isso, no Instagram
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/config/site";
-import { produtosDisponiveis } from "@/data/produtos";
+import { linkPeca, produtosDisponiveis } from "@/data/produtos";
 import { adicionar, alterar, contar, lerSalvo, mensagemCarrinho, resolver, total, totalPix, type ItemCarrinho } from "@/lib/carrinho";
 import { moeda, parcelado } from "@/lib/moeda";
 import { linkWhatsapp } from "@/lib/whatsapp";
@@ -99,7 +99,7 @@ export function CarrinhoProvider({ children }: { children: React.ReactNode }) {
                         <Image src={produto.fotos[0]} alt="" fill sizes="64px" className="object-cover" />
                       </div>
                       <div>
-                        <Link prefetch={false} href={`/semijoias/${produto.categoria}/${produto.slug}`} onClick={fechar} className="text-sm leading-snug hover:underline">
+                        <Link prefetch={false} href={linkPeca(produto)} onClick={fechar} className="text-sm leading-snug hover:underline">
                           {produto.nome}
                         </Link>
                         <p className="mt-0.5 text-xs">Ref. {produto.ref}</p>

@@ -17,9 +17,9 @@ Esta é a versão genérica, com a marca fictícia **Ateliê Lume** e produtos i
 loja real de semijoias. É a parte pública do sistema: a gestão da loja (vendas, estoque, caixa) está em
 [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio).
 
-> 🚧 **Em construção.** O site, o carrinho, o pedido pelo WhatsApp e a conferência já funcionam, com testes e CI.
-> Ainda faltam o refinamento visual, o site no ar, os prints e a integração com a gestão. O andamento de cada
-> etapa está no [roadmap](docs/ROADMAP.md).
+> 🚧 **Em construção.** O site, o carrinho, o pedido pelo WhatsApp, a conferência, as imagens de compartilhamento e o
+> SEO técnico já funcionam, com testes e CI. Ainda faltam os testes de ponta a ponta, o site no ar, os prints e a
+> integração com a gestão. O andamento de cada etapa está no [roadmap](docs/ROADMAP.md).
 
 ## O que o site faz
 
@@ -33,22 +33,33 @@ loja real de semijoias. É a parte pública do sistema: a gestão da loja (venda
 | **Conferência do pedido** | A loja abre o link e vê os valores recalculados pelo catálogo, com aviso de peça que saiu de linha |
 | **Novas linhas** | Departamentos futuros (maquiagem, roupas, bolsas) ficam cadastrados e aparecem como "próximos capítulos" até serem ativados |
 | **Dicas de cuidado** | Página de conteúdo, preparada para virar blog |
+| **Prévia no WhatsApp e nas redes** | Imagem de compartilhamento do site e de cada peça (ilustração, nome e preços), gerada no build |
+| **SEO técnico** | Endereço canônico, `sitemap.xml`, `robots.txt` e dados estruturados schema.org `Product` em cada peça |
+| **Modo demonstração** | Faixa de aviso em todas as páginas e indexação desligada, controlados por `src/config/site.ts` |
 
 ## Decisões técnicas
 
-- **Site 100% estático.** `next build` com `output: "export"` gera uma pasta que roda em qualquer hospedagem,
+Cada decisão de arquitetura tem um registro (ADR) em [`docs/adr/`](docs/adr/README.md), com o contexto, as
+alternativas e as consequências. Em resumo:
+
+- **Site 100% estático** ([ADR 0001](docs/adr/0001-site-estatico.md)). `next build` com `output: "export"` gera uma pasta que roda em qualquer hospedagem,
   sem servidor e sem banco. Custo zero, nada para invadir, carregamento rápido no celular.
-- **Sem backend de pedidos: o WhatsApp é o checkout.** É onde a loja já atende. O site entrega o pedido montado
+- **Sem backend de pedidos: o WhatsApp é o checkout** ([ADR 0002](docs/adr/0002-whatsapp-como-checkout.md)). É onde a loja já atende. O site entrega o pedido montado
   e não guarda dado nenhum da cliente.
-- **O link de conferência não confia na mensagem.** A cliente pode editar o texto antes de enviar, então o link
+- **O link de conferência não confia na mensagem** ([ADR 0003](docs/adr/0003-conferencia-pelo-catalogo.md)). A cliente pode editar o texto antes de enviar, então o link
   leva só referência e quantidade (`/conferir/#LU-003x1.LU-014x2`), e o site recalcula tudo pelo catálogo. Link
   alterado, peça inexistente ou quantidade fora do limite são recusados.
 - **Privacidade por construção.** O pedido vai depois do `#` no endereço, parte que o navegador nunca envia ao
   servidor. O link não leva nome nem telefone.
 - **Link sempre para o endereço oficial.** Uma cópia do site em outro domínio não consegue gerar uma conferência
   que pareça legítima.
-- **Regras isoladas e testadas.** Carrinho, preços, parcelamento, busca, conferência e montagem da mensagem são
-  funções puras em `src/lib`, cada uma com o seu teste.
+- **Regras isoladas e testadas.** Carrinho, preços, parcelamento, busca, conferência, montagem da mensagem, links e
+  dados estruturados são funções puras em `src/lib`, cada uma com o seu teste.
+- **Imagens geradas por código** ([ADR 0004](docs/adr/0004-ilustracoes-geradas.md) e
+  [0005](docs/adr/0005-imagens-de-compartilhamento-no-build.md)). As peças são SVG desenhados por um script
+  versionado, e as prévias de compartilhamento saem no build com `next/og`, sem biblioteca nem serviço externo.
+- **Demonstração honesta** ([ADR 0006](docs/adr/0006-demonstracao-sem-indexacao.md)). A faixa avisa que a loja é
+  fictícia, os buscadores não indexam, e não há perfil social inventado.
 - **Catálogo vindo da gestão (planejado, etapa V7).** Na hora do build, o site vai ler o catálogo público da
   [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio): o que a loja cadastra lá aparece aqui, com
   o estoque. A leitura é no build porque o site é estático.
@@ -60,6 +71,11 @@ Cabeçalhos definidos em `vercel.json`:
   (`form-action 'none'`, `frame-ancestors 'none'`).
 - `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` e `Referrer-Policy` restritiva.
 - `Permissions-Policy` desligando câmera, microfone, localização e pagamento.
+
+No código:
+- Dados guardados no navegador (carrinho) e o link de conferência são validados antes de usar.
+- Texto que entra num SVG gerado é escapado (`escaparXml`), e os dados estruturados escapam `<` (`serializarJsonLd`).
+- CI com auditoria de dependências e Gitleaks. Falhas se relatam em particular (ver [`SECURITY.md`](SECURITY.md)).
 
 ## Stack
 
@@ -93,8 +109,11 @@ src/
   components/       cabeçalho, vitrine, cartão e galeria da peça, carrinho, busca
   config/site.ts    dados da loja e regras de pagamento
   data/             departamentos, categorias e produtos
-  lib/              regras puras com testes: carrinho, moeda, busca, WhatsApp, conferência
-public/             logo e fotos das peças
+  lib/              regras puras com testes: carrinho, moeda, busca, WhatsApp, Instagram, conferência, JSON-LD
+  og/               arte das imagens de compartilhamento e fontes (licença OFL)
+scripts/            gerador das ilustrações das peças
+public/pecas/       ilustrações SVG geradas
+docs/               roadmap e ADRs
 ```
 
 ## Como foi feito

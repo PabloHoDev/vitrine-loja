@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { EmBreveBlog } from "@/components/EmBreveBlog";
 import { dicas } from "@/data/dicas";
-import { produtosDisponiveis } from "@/data/produtos";
+import { linkPeca, produtosDisponiveis } from "@/data/produtos";
 
 export const metadata: Metadata = {
   title: "Dicas de cuidado",
   description: "Três cuidados simples para preservar as suas semijoias por mais tempo.",
+  alternates: { canonical: "/dicas/" },
 };
 
 export default function PaginaDicas() {
@@ -25,7 +26,7 @@ export default function PaginaDicas() {
           if (!peca) return null;
           return (
             <li key={dica.slug} id={dica.slug} className="revelar scroll-mt-28 grid items-center gap-6 border-b border-linha/40 py-10 first:pt-0 last:border-b-0 md:grid-cols-2 md:gap-12">
-              <Link prefetch={false} href={`/semijoias/${peca.categoria}/${peca.slug}`} className={`group block ${i % 2 === 1 ? "md:order-2" : ""}`}>
+              <Link prefetch={false} href={linkPeca(peca)} className={`group block ${i % 2 === 1 ? "md:order-2" : ""}`}>
                 <span className="relative block aspect-square overflow-hidden bg-superficie">
                   <Image src={peca.fotos[0]} alt={peca.nome} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-1000 ease-suave group-hover:scale-105" />
                 </span>

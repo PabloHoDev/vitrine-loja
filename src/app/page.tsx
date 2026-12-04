@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EmBreveBlog } from "@/components/EmBreveBlog";
@@ -10,6 +11,7 @@ import { site } from "@/config/site";
 import { categorias, departamentos, linkCategoria } from "@/data/departamentos";
 import { dicas } from "@/data/dicas";
 import { produtosDisponiveis } from "@/data/produtos";
+import { linkInstagram } from "@/lib/instagram";
 import { linkWhatsapp, mensagemGeral } from "@/lib/whatsapp";
 
 const passos = [
@@ -17,6 +19,8 @@ const passos = [
   { titulo: "Envie", texto: "Toque em “Finalizar pelo WhatsApp”. A mensagem já vai com as peças escolhidas e o total." },
   { titulo: "Combine", texto: `A ${site.responsavel} confirma a disponibilidade, o prazo, o pagamento e a entrega. ${site.entrega}` },
 ];
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -144,17 +148,19 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <div className="revelar mt-10 text-center">
-          <a
-            href={`https://www.instagram.com/${site.instagram}/`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-sm border border-tinta px-6 py-3 text-xs tracking-wider uppercase transition duration-300 hover:bg-tinta hover:text-fundo"
-          >
-            <IconeInstagram className="size-4" />
-            Acompanhe no Instagram
-          </a>
-        </div>
+        {site.instagram && (
+          <div className="revelar mt-10 text-center">
+            <a
+              href={linkInstagram(site.instagram)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm border border-tinta px-6 py-3 text-xs tracking-wider uppercase transition duration-300 hover:bg-tinta hover:text-fundo"
+            >
+              <IconeInstagram className="size-4" />
+              Acompanhe no Instagram
+            </a>
+          </div>
+        )}
       </section>
     </>
   );

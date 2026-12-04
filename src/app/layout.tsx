@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
+import { AvisoDemonstracao } from "@/components/AvisoDemonstracao";
 import { BarraContato } from "@/components/BarraContato";
 import { BotaoWhatsappFlutuante } from "@/components/BotaoWhatsappFlutuante";
 import { Cabecalho } from "@/components/Cabecalho";
@@ -25,13 +26,14 @@ export const metadata: Metadata = {
   // Base dos endereços absolutos das imagens de compartilhamento.
   metadataBase: new URL(site.url),
   openGraph: { siteName: site.nome, locale: "pt_BR", type: "website" },
+  twitter: { card: "summary_large_image" },
   title: {
     default: `${site.nome} | ${site.descritor}`,
     template: `%s | ${site.nome}`,
   },
   description: site.descricao,
-  // Rascunho: tirar na etapa de lançamento, com domínio e catálogo aprovados.
-  robots: { index: false, follow: false },
+  // Buscadores: controlado por site.indexar (desligado na demonstração, ver docs/adr/0006).
+  robots: site.indexar ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={`${titulos.variable} ${texto.variable}`}>
       <body className="antialiased">
         <CarrinhoProvider>
+          <AvisoDemonstracao />
           <BarraContato />
           <Cabecalho />
           <main>{children}</main>

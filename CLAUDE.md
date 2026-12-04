@@ -18,7 +18,8 @@ Responda sempre em português do Brasil.
 
 - `src/app/`: páginas (App Router, exportação estática) e `globals.css` com os tokens de cor e o movimento.
 - `src/components/`: componentes visuais. Server Component por padrão; `"use client"` só onde há interação.
-- `src/config/site.ts`: dados da loja (nome e artigo, contatos, prefixo das referências, regras de pagamento).
+- `src/config/site.ts`: dados da loja (nome e artigo, contatos, prefixo das referências, regras de pagamento) e
+  as chaves do modo demonstração (`demonstracao`, `indexar`, `instagram`, ver ADR 0006).
   **Trocar de loja é editar este arquivo, os tokens em `globals.css` e o catálogo.**
 - `src/data/`: departamentos, categorias, produtos e dicas.
 - `src/lib/`: regras puras, cada uma com o seu teste: carrinho, moeda, busca, WhatsApp e conferência do pedido.
@@ -30,13 +31,15 @@ Responda sempre em português do Brasil.
 
 - Site estático, sem backend e sem coleta de dados pessoais. O WhatsApp é o checkout.
 - **Regra de negócio fica em `src/lib`, com teste.** Componente só exibe.
-- Todo link de WhatsApp sai de `src/lib/whatsapp.ts`. O link de conferência leva só referência e quantidade e
+- Todo link de WhatsApp sai de `src/lib/whatsapp.ts`; de Instagram, de `src/lib/instagram.ts`; de peça, de
+  `linkPeca` (`src/data/produtos.ts`). O link de conferência leva só referência e quantidade e
   aponta sempre para `site.url`.
 - `next/link` sempre com `prefetch={false}`: em site estático o pré-carregamento gera 404.
 - Movimento só em CSS, e nada pode esconder conteúdo de quem está sem JavaScript ou pediu "reduzir movimento".
 - Contraste WCAG AA: `destaque` e `linha` são decorativos; texto usa `tinta` ou `destaque-texto`.
 - Cabeçalhos de segurança em `vercel.json`. Recurso externo novo (script, imagem, fonte) exige ajuste na CSP.
 - Biblioteca nova ou mudança de estrutura só com o "ok" do Pablo.
+- Decisão de arquitetura nova vira ADR em `docs/adr/` (modelo no `README` da pasta), no mesmo PR.
 
 ## Regras de conteúdo
 

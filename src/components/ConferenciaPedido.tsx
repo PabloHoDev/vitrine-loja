@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { site } from "@/config/site";
-import { produtos, produtosDisponiveis } from "@/data/produtos";
+import { linkPeca, produtos, produtosDisponiveis } from "@/data/produtos";
 import { total, totalPix } from "@/lib/carrinho";
 import { lerConferencia, type Conferencia } from "@/lib/conferencia";
 import { moeda, parcelado } from "@/lib/moeda";
@@ -61,7 +61,7 @@ export function ConferenciaPedido() {
                   <Image src={produto.fotos[0]} alt="" fill sizes="56px" className="object-cover" />
                 </div>
                 <div className="flex-1">
-                  <Link prefetch={false} href={`/semijoias/${produto.categoria}/${produto.slug}`} className="text-sm leading-snug hover:underline">
+                  <Link prefetch={false} href={linkPeca(produto)} className="text-sm leading-snug hover:underline">
                     {produto.nome}
                   </Link>
                   <p className="mt-0.5 text-xs">
