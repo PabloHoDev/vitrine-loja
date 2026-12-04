@@ -14,9 +14,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "verificar": "npm run typecheck && npm run test && npm run build",
+    "verificar": "npm run formatar:checar && npm run typecheck && npm run test && npm run build",
     "ilustracoes": "node scripts/gerar-ilustracoes.mts",
-    "servir": "node scripts/servir.mts"
+    "servir": "node scripts/servir.mts",
+    "formatar": "prettier --write .",
+    "formatar:checar": "prettier --check ."
   },
   "dependencies": {
     "next": "^16.4.6",
@@ -30,6 +32,7 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"
