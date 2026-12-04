@@ -21,15 +21,19 @@ Proibido: commit direto na `main`, force-push na `main`, `--no-verify`.
 ## Checagens locais
 
 ```bash
-npm run verificar      # typecheck + testes + build
+npm run verificar      # typecheck + testes de unidade + build
+npm run e2e            # ponta a ponta e acessibilidade WCAG 2.1 AA (Playwright + axe), depois do build
 npm run ilustracoes    # se o catálogo mudou: regera public/pecas/ (a CI confere)
 ```
+
+Na primeira vez, instale o navegador dos testes: `npx playwright install chromium`.
 
 A CI roda o mesmo, mais a auditoria de dependências e o Gitleaks.
 
 ## Regras do código
 
 - Regra de negócio fica em `src/lib`, como função pura, e tem teste. Componente só exibe.
+- Tela ou fluxo novo ganha teste de ponta a ponta em `e2e/`, e a varredura de acessibilidade precisa continuar limpa.
 - Todo link de WhatsApp sai de `src/lib/whatsapp.ts`.
 - Recurso externo novo (script, imagem, fonte) exige ajuste na CSP em `vercel.json`.
 - Biblioteca nova: combine na issue antes.

@@ -11,6 +11,9 @@ Responda sempre em português do Brasil.
 
 - `npm run dev`: servidor local em http://localhost:3000
 - `npm run verificar`: typecheck + testes + build. **Rodar antes de dar uma etapa por pronta.**
+- `npm run e2e`: testes de ponta a ponta e de acessibilidade (Playwright e axe) contra o `out/` (rodar depois do build).
+  Na primeira vez: `npx playwright install chromium`.
+- `npm run servir`: serve o `out/` em http://localhost:4321, como a hospedagem (gzip, 404, tipos)
 - `npm run ilustracoes`: regera as imagens das peças em `public/pecas/` a partir do catálogo
 - `npm run build`: gera o site estático em `out/`
 
@@ -37,6 +40,7 @@ Responda sempre em português do Brasil.
 - `next/link` sempre com `prefetch={false}`: em site estático o pré-carregamento gera 404.
 - Movimento só em CSS, e nada pode esconder conteúdo de quem está sem JavaScript ou pediu "reduzir movimento".
 - Contraste WCAG AA: `destaque` e `linha` são decorativos; texto usa `tinta` ou `destaque-texto`.
+- Tela nova ou fluxo novo ganha teste em `e2e/` e entra na varredura de acessibilidade (`e2e/acessibilidade.spec.ts`).
 - Cabeçalhos de segurança em `vercel.json`. Recurso externo novo (script, imagem, fonte) exige ajuste na CSP.
 - Biblioteca nova ou mudança de estrutura só com o "ok" do Pablo.
 - Decisão de arquitetura nova vira ADR em `docs/adr/` (modelo no `README` da pasta), no mesmo PR.

@@ -34,7 +34,7 @@ export function GradePecas({ pecas }: { pecas: Produto[] }) {
       <ul key={ordem} className="grade-viva mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
         {visiveis.map((produto) => (
           <li key={produto.ref}>
-            <CartaoProduto produto={produto} />
+            <CartaoProduto produto={produto} nivel="h2" />
           </li>
         ))}
       </ul>

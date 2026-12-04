@@ -47,6 +47,47 @@ jobs:
       - name: Build estático
         run: npm run build
 
+  ponta-a-ponta:
+    name: Ponta a ponta e acessibilidade (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Imagem oficial do Playwright, fixada por digest: navegador e dependências do sistema já vêm instalados.
+    # Sem ela, o apt do runner baixa ~35 MB de pacotes a cada execução, e um espelho lento já levou 13 minutos.
+    # A versão da imagem precisa ser a mesma do @playwright/test no package.json (o passo abaixo confere).
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+    env:
+      PLAYWRIGHT_IMAGEM: "1.65.2"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Conferir a versão do Playwright com a da imagem
+        run: |
+          instalado="$(npx playwright --version)"
+          test "$instalado" = "Version $PLAYWRIGHT_IMAGEM" || { echo "::error::@playwright/test ($instalado) diferente da imagem ($PLAYWRIGHT_IMAGEM): atualize os dois juntos."; exit 1; }
+
+      - name: Build estático
+        run: npm run build
+
+      - name: Testes de ponta a ponta (celular 360 px e computador) e WCAG 2.1 AA
+        run: npm run e2e
+
+      - name: Guardar o relatório quando falha
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: relatorio-playwright
+          path: playwright-report/
+          retention-days: 7
+
   segredos:
     name: Segredos (Gitleaks)
     runs-on: ubuntu-latest

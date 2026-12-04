@@ -12,6 +12,7 @@ passa a "Substituído por".
 | [0004](0004-ilustracoes-geradas.md) | Imagens das peças geradas por código | Aceito |
 | [0005](0005-imagens-de-compartilhamento-no-build.md) | Imagens de compartilhamento geradas no build | Aceito |
 | [0006](0006-demonstracao-sem-indexacao.md) | Modo demonstração: aviso, sem indexação e sem perfil social | Aceito |
+| [0007](0007-testes-de-ponta-a-ponta.md) | Testes de ponta a ponta e de acessibilidade com Playwright e axe | Aceito |
 
 ## Modelo
 

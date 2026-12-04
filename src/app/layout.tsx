@@ -44,11 +44,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${titulos.variable} ${texto.variable}`}>
       <body className="antialiased">
+        {/* Primeiro item focável: quem navega pelo teclado pula a faixa, os contatos e o menu. */}
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-tinta focus:px-4 focus:py-3 focus:text-sm focus:text-fundo"
+        >
+          Pular para o conteúdo
+        </a>
         <CarrinhoProvider>
           <AvisoDemonstracao />
           <BarraContato />
           <Cabecalho />
-          <main>{children}</main>
+          <main id="conteudo" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </main>
           <Rodape />
           <BotaoWhatsappFlutuante />
         </CarrinhoProvider>
