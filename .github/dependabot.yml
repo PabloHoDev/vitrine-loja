@@ -1,0 +1,33 @@
+# Atualizações automáticas por PR. As actions ficam fixadas por SHA: o Dependabot troca o SHA e a tag no comentário.
+# Semanal e agrupado, para não abrir um PR por pacote. O merge continua passando por CI e revisão.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      desenvolvimento:
+        dependency-type: development
+        update-types: [minor, patch]
+      producao:
+        dependency-type: production
+        update-types: [minor, patch]
+    ignore:
+      # Precisa subir junto com a imagem do Playwright fixada em ci.yml e producao.yml (a CI confere).
+      - dependency-name: "@playwright/test"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci(deps)
+    groups:
+      actions:
+        patterns: ["*"]
