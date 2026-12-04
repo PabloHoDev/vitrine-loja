@@ -119,8 +119,11 @@ Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
       Referrer-Policy e Permissions-Policy
 - [x] Suíte completa contra o site no ar: achou as imagens geradas saindo como `application/octet-stream` depois
       do redirecionamento para a forma com barra; corrigido no `vercel.json` (ADR 0005)
-- [ ] Suíte completa verde no ar depois da correção, e workflow Produção verde num deploy
-- [ ] Prévia do link no WhatsApp
+- [x] Suíte completa verde no ar depois da correção: 46 de 46, celular (360 px) e computador, sem rolagem lateral
+- [x] Gatilho do workflow Produção trocado para `repository_dispatch` (`vercel.deployment.success`, só `production`):
+      a Vercel não envia `deployment_status` para este projeto
+- [ ] Workflow Produção verde disparado por um deploy
+- [x] Prévia do link no WhatsApp conferida no celular pelo dono do projeto (04/12/2026)
 
 Lighthouse no site no ar (celular, 4G simulado, 04/12/2026; peça é a mediana de quatro rodadas):
 

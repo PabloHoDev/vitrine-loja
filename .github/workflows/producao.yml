@@ -1,9 +1,11 @@
-# Confere o site no ar depois de cada deploy de produção da Vercel (evento deployment_status) ou à mão.
+# Confere o site no ar depois de cada deploy de produção da Vercel ou à mão. A Vercel avisa o GitHub com o evento
+# repository_dispatch "vercel.deployment.success" (o deployment_status é legado e não chega neste projeto).
 # Roda os testes de ponta a ponta, de acessibilidade e de cabeçalhos de segurança contra o endereço oficial.
 name: Produção
 
 on:
-  deployment_status:
+  repository_dispatch:
+    types: [vercel.deployment.success]
   workflow_dispatch:
     inputs:
       url:
@@ -21,8 +23,9 @@ concurrency:
 jobs:
   conferir:
     name: Conferir o site no ar
-    # Só deploy de produção concluído com sucesso (os de pré-visualização exigem login na Vercel).
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    # Só deploy de produção (os de pré-visualização exigem login na Vercel). Valores de environment no payload
+    # da Vercel: "production" ou "preview".
+    if: github.event_name == 'workflow_dispatch' || github.event.client_payload.environment == 'production'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
@@ -32,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          ref: ${{ github.event.deployment.sha || github.sha }}
+          ref: ${{ github.event.client_payload.git.sha || github.sha }}
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
