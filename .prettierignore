@@ -1,0 +1,11 @@
+# Gerados ou de terceiros: não se formatam à mão.
+out/
+.next/
+node_modules/
+public/
+playwright-report/
+test-results/
+package-lock.json
+next-env.d.ts
+# Documentação: quebras de linha feitas à mão, para ler bem no GitHub e no editor.
+*.md
