@@ -1,5 +1,5 @@
 // Dados da loja usados em todo o site. Trocar de loja é editar este arquivo, os tokens em globals.css e o catálogo.
-// O Ateliê Lume é uma marca fictícia: nome, contatos, regras e valores abaixo são de demonstração.
+// A Luzir Semijoias é uma marca fictícia: nome, contatos, regras e valores abaixo são de demonstração.
 
 // Regras de pagamento. O preço do cartão já inclui a taxa da maquininha; no Pix o preço é menor.
 const parcelasMax = 4;
@@ -9,9 +9,10 @@ const freteGratisAPartirDe = 200;
 
 const reais = (valor: number) => `R$ ${valor}`;
 
-const nome = "Ateliê Lume";
+const nome = "Luzir";
 // Gênero do nome da marca: "o Ateliê", "a Loja". Os textos com preposição saem daqui, para trocar de loja sem erro de concordância.
-const artigo: "o" | "a" = "o";
+// "as" mantém o tipo com as duas opções (sem estreitar), para o código valer para qualquer marca.
+const artigo = "a" as "o" | "a";
 
 export const site = {
   nome,
@@ -24,8 +25,8 @@ export const site = {
   assinatura: "Peças leves para iluminar o seu dia.",
   descricao: "Semijoias com acabamento cuidadoso para o dia a dia e para as datas especiais. Veja as peças e faça o pedido pelo WhatsApp.",
   cidade: "São Paulo/SP",
-  // Endereço oficial: o link de conferência do pedido aponta sempre para cá. Definido na etapa de deploy.
-  url: "https://vitrine-loja.vercel.app",
+  // Endereço oficial: links de conferência, canônicos, sitemap e prévias apontam sempre para cá.
+  url: "https://vitrine-loja-crowstack.vercel.app",
   // Prefixo das referências das peças (LU-001). A conferência do pedido só aceita referências com ele.
   prefixoRef: "LU",
   // Quem atende no WhatsApp (pessoa fictícia).

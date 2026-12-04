@@ -1,4 +1,4 @@
-// Catálogo de demonstração do Ateliê Lume: peças, preços e ilustrações são fictícios.
+// Catálogo de demonstração da Luzir: peças, preços e ilustrações são fictícios.
 // Só dados públicos aqui: custo, margem e fornecedor nunca entram neste arquivo.
 // As imagens são geradas por `npm run ilustracoes` (scripts/gerar-ilustracoes.mts) a partir deste catálogo.
 export type Produto = {

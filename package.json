@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Vitrine online com carrinho e pedido pelo WhatsApp (Next.js estático). Demonstração com a marca fictícia Ateliê Lume.",
+  "description": "Vitrine online com carrinho e pedido pelo WhatsApp (Next.js estático). Demonstração com a marca fictícia Luzir Semijoias.",
   "license": "MIT",
   "engines": {
     "node": ">=24"
