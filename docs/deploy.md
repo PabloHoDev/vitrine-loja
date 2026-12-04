@@ -9,6 +9,7 @@ A vitrine é um site estático (ADR [0001](adr/0001-site-estatico.md)) publicado
 | Produção | cada merge na `main` |
 | Pré-visualização | cada PR ganha um endereço próprio, protegido por login da Vercel |
 | Cabeçalhos de segurança | `vercel.json` (CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) |
+| Imagens geradas | `vercel.json` declara `image/png`, com e sem barra no final (a Vercel redireciona para a forma com barra) |
 | Conferência depois do deploy | workflow **Produção** (`.github/workflows/producao.yml`) |
 
 ## Primeiro deploy
