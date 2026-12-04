@@ -35,7 +35,9 @@ export const site = {
   // Número fictício: o link abre o WhatsApp, mas não chega a ninguém.
   whatsapp: "5511900000000",
   whatsappExibicao: "(11) 90000-0000",
-  instagram: "atelielume.demo",
+  // Perfil do Instagram, sem o @. null esconde os links: a demonstração não tem perfil próprio, e um nome
+  // inventado poderia ser registrado por terceiros e receber clientes enganados.
+  instagram: null as string | null,
   pagamento: `Aceitamos cartão, parcelando em até ${parcelasMax}x sem juros.`,
   pagamentoCurto: `Cartão em até ${parcelasMax}x sem juros`,
   pagamentoDetalhe: `Até ${parcelasMenor}x em compras abaixo de ${reais(valorParaParcelasMax)}. No Pix, o preço é menor.`,
@@ -43,4 +45,9 @@ export const site = {
   parcelasMenor,
   valorParaParcelasMax,
   mostrarPrecos: true,
+  // Aparecer nos buscadores (robots e meta robots). Desligado: uma loja fictícia não deve disputar busca com
+  // lojas reais. Ver docs/adr/0006-demonstracao-sem-indexacao.md.
+  indexar: false,
+  // Modo demonstração: faixa de aviso em todas as páginas, com link para o código. Numa loja real, null.
+  demonstracao: { repositorio: "https://github.com/PabloHoDev/vitrine-loja" } as { repositorio: string } | null,
 } as const;

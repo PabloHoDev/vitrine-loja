@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useMemo, useRef, useState } from "react";
 import { site } from "@/config/site";
-import { produtosDisponiveis } from "@/data/produtos";
+import { linkPeca, produtosDisponiveis } from "@/data/produtos";
 import { buscarPecas } from "@/lib/busca";
 import { moeda } from "@/lib/moeda";
 import { linkWhatsapp, mensagemGeral } from "@/lib/whatsapp";
@@ -92,7 +92,7 @@ export function BuscaPecas({ className }: { className?: string }) {
             <ul className="flex-1 divide-y divide-linha/30 overflow-y-auto px-5 pb-4">
               {resultado.map((p) => (
                 <li key={p.ref}>
-                  <Link prefetch={false} href={`/semijoias/${p.categoria}/${p.slug}`} onClick={fechar} className="group flex items-center gap-3 py-3">
+                  <Link prefetch={false} href={linkPeca(p)} onClick={fechar} className="group flex items-center gap-3 py-3">
                     <span className="relative size-16 shrink-0 overflow-hidden bg-superficie">
                       <Image src={p.fotos[0]} alt="" fill sizes="64px" className="object-cover" />
                     </span>

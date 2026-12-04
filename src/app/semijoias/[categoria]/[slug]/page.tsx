@@ -6,7 +6,8 @@ import { CartaoProduto } from "@/components/CartaoProduto";
 import { GaleriaPeca } from "@/components/GaleriaPeca";
 import { site } from "@/config/site";
 import { categorias, linkCategoria } from "@/data/departamentos";
-import { produtosDisponiveis } from "@/data/produtos";
+import { linkPeca, produtosDisponiveis } from "@/data/produtos";
+import { jsonLdPeca, serializarJsonLd } from "@/lib/dados-estruturados";
 import { moeda, parcelado } from "@/lib/moeda";
 import { linkWhatsapp, mensagemPeca, pedeTamanho } from "@/lib/whatsapp";
 
@@ -26,7 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { categoria, slug } = await params;
   const peca = buscar(categoria, slug);
   if (!peca) return {};
-  return { title: peca.nome, description: `${peca.nome}. ${peca.categoria === "prata" ? "Peça" : "Semijoia"} ${site.marca.de}, com pedido pelo WhatsApp.` };
+  return {
+    title: peca.nome,
+    description: `${peca.nome}. ${peca.categoria === "prata" ? "Peça" : "Semijoia"} ${site.marca.de}, com pedido pelo WhatsApp.`,
+    alternates: { canonical: linkPeca(peca) },
+  };
 }
 
 export default async function PaginaPeca({ params }: Props) {
@@ -38,6 +43,8 @@ export default async function PaginaPeca({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
+      {/* Dados estruturados (schema.org Product). Conteúdo escapado em serializarJsonLd: ver src/lib/dados-estruturados.ts. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializarJsonLd(jsonLdPeca(peca)) }} />
       <nav aria-label="Caminho" className="text-xs tracking-wider">
         <Link prefetch={false} href="/" className="hover:text-destaque-texto">Início</Link>
         <span aria-hidden="true"> / </span>

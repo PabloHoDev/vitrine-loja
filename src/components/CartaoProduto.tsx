@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { BotaoAdicionar } from "@/components/BotoesCarrinho";
 import { site } from "@/config/site";
-import type { Produto } from "@/data/produtos";
+import { linkPeca, type Produto } from "@/data/produtos";
 import { moeda, parcelado } from "@/lib/moeda";
 import { linkWhatsapp, mensagemPeca } from "@/lib/whatsapp";
 
 const TAMANHOS = "(min-width: 1024px) 25vw, 50vw";
 
 export function CartaoProduto({ produto }: { produto: Produto }) {
-  const link = `/semijoias/${produto.categoria}/${produto.slug}`;
+  const link = linkPeca(produto);
   const [primeira, segunda] = produto.fotos;
   return (
     <article className="flex h-full flex-col">

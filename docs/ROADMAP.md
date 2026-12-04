@@ -4,8 +4,8 @@ Atualizado em 03/12/2026.
 
 ## Onde estamos
 
-V1 concluída. Ajuste **A1 · Abertura pública** em revisão: o repositório abre como projeto em construção, com
-histórico novo (sem o plano interno), README final, documentos padrão e Gitleaks na CI. Próximo passo: V2.
+V1, A1, C1 e V2 concluídas. Etapa **V3 · Conteúdo, SEO e documentação** em revisão (PR aberto). Próximo passo:
+V4 · Qualidade (testes de ponta a ponta, acessibilidade automatizada e Lighthouse).
 
 ## Etapas
 
@@ -14,10 +14,10 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 | # | Etapa | Status |
 |---|---|---|
 | V1 | Base limpa: código, marca fictícia, catálogo de demonstração, ilustrações, CI e licença | ✅ |
-| A1 | Abertura pública: varredura, histórico novo, README "em construção", CONTRIBUTING, SECURITY, templates, Gitleaks e actions por SHA | 🔄 em revisão |
-| C1 | Endurecimento pós-auditoria: nome da peça escapado no SVG, `next` mínimo 16.4.6 | 🔄 em revisão |
-| V2 | Identidade visual: refinar ilustrações e monograma, ícones (Apple, manifest), imagem de compartilhamento | 🔄 em revisão |
-| V3 | Conteúdo e SEO: aviso de loja fictícia, textos, metadados, `robots`/`sitemap` para quando estiver no ar | ⏳ |
+| A1 | Abertura pública: varredura, histórico novo, README "em construção", CONTRIBUTING, SECURITY, templates, Gitleaks e actions por SHA | ✅ |
+| C1 | Endurecimento pós-auditoria: nome da peça escapado no SVG, `next` mínimo 16.4.6 | ✅ |
+| V2 | Identidade visual: refinar ilustrações e monograma, ícones (Apple, manifest), imagem de compartilhamento | ✅ |
+| V3 | Conteúdo, SEO e documentação: aviso de loja fictícia, Instagram opcional, canônicos, `robots`/`sitemap`, JSON-LD e ADRs | 🔄 em revisão |
 | V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | ⏳ |
 | V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | ⏳ |
 | V6 | README final com prints e nova varredura antes da v1.0.0 | ⏳ |
@@ -57,7 +57,7 @@ Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. C
 - [x] `escaparXml` (`src/lib/xml.ts`, com teste) no `<title>` das ilustrações: na V7 os nomes virão da API da gestão
 - [x] `next` com mínimo `^16.4.6` no `package.json` (o lockfile já estava na 16.4.6)
 - [x] `.gitattributes` com fim de linha LF: acaba com o diff falso das ilustrações no Windows
-- [ ] V3: faixa de loja fictícia e link do Instagram sem perfil de terceiros
+- [x] V3: faixa de loja fictícia e link do Instagram sem perfil de terceiros
 - [ ] V5: hashes no lugar de `'unsafe-inline'` na CSP e conferência do HSTS no ar
 
 ### V2 · Identidade visual
@@ -71,6 +71,18 @@ Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. C
 - [x] `metadataBase` e Open Graph no layout; `Content-Type: image/png` no `vercel.json` para as imagens geradas,
       que saem sem extensão no export estático
 
+### V3 · Conteúdo, SEO e documentação
+
+- [x] Faixa de demonstração em todas as páginas, com link para o código (`site.demonstracao`)
+- [x] Instagram opcional (`site.instagram: null` na demo); todo link sai de `src/lib/instagram.ts`, com teste
+- [x] Indexação controlada por `site.indexar`: `robots.txt`, meta robots e `sitemap.xml` (65 endereços) gerados no build
+- [x] Endereço canônico em todas as páginas públicas e `twitter:card` grande
+- [x] Dados estruturados schema.org `Product` na página da peça, com escape contra XSS e teste
+- [x] `linkPeca`: endereço da peça num só lugar (componentes, sitemap, JSON-LD)
+- [x] ADRs 0001 a 0006 em `docs/adr/`, README com recursos, decisões e segurança atualizados
+- [ ] Texto alternativo próprio na imagem de compartilhamento de cada peça: bloqueado pelo Next 16 com
+      `output: "export"` (ver ADR 0005)
+
 ## Determinado
 
 | Decisão | Data |
@@ -81,6 +93,8 @@ Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. C
 | Repositório público desde já, como projeto em construção, depois da varredura da A1 | 03/12/2026 |
 | Histórico recriado do zero: o plano interno estava em todos os commits e no PR da V1 | 03/12/2026 |
 | Imagens de compartilhamento geradas no build, sem biblioteca nova (`next/og`); fontes versionadas com licença OFL | 03/12/2026 |
+| Demonstração não indexada, com faixa de aviso e sem perfil social (ADR 0006) | 03/12/2026 |
+| Decisões de arquitetura registradas como ADR em `docs/adr/` | 03/12/2026 |
 | `next` atualizado para 16.4.6 (avisos de segurança até a 16.4.4) | 30/11/2026 |
 
 ## A determinar
@@ -91,6 +105,6 @@ Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. C
 
 ## Riscos
 
-- **Contatos fictícios.** O WhatsApp `(11) 90000-0000` e o Instagram `@atelielume.demo` não pertencem à loja.
-  Conferir na V3 se o perfil do Instagram existe e, se existir, trocar.
+- **Contato fictício.** O WhatsApp `(11) 90000-0000` não pertence a ninguém; a faixa de demonstração avisa.
+  O Instagram inventado foi retirado na V3 (ADR 0006).
 - **Fontes do Google no build.** `next/font` baixa as fontes durante o build, que precisa de internet (a CI tem).

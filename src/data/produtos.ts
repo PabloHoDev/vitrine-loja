@@ -80,6 +80,11 @@ export const produtos: Produto[] = [
   { ref: "LU-058", slug: "anel-tricolor-entrelacado", nome: "Anel tricolor entrelaçado", categoria: "aneis", preco: 149.9, precoPix: 136.9, disponivel: false, fotos: ilustracoes("LU-058") },
 ];
 
+// Endereço da página da peça. Todo link para peça sai daqui (páginas, carrinho, sitemap, dados estruturados).
+export function linkPeca(peca: Pick<Produto, "categoria" | "slug">): string {
+  return `/semijoias/${peca.categoria}/${peca.slug}/`;
+}
+
 // Só aparece no site a peça disponível e com foto. Basta preencher `fotos` para ela entrar.
 export const produtosDisponiveis = produtos.filter((p) => p.disponivel && p.fotos.length > 0);
 

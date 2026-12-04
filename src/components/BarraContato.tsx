@@ -1,5 +1,6 @@
 import { IconeInstagram, IconeWhatsapp } from "@/components/Icones";
 import { site } from "@/config/site";
+import { linkInstagram } from "@/lib/instagram";
 import { linkWhatsapp, mensagemGeral } from "@/lib/whatsapp";
 
 export function BarraContato() {
@@ -14,12 +15,14 @@ export function BarraContato() {
               {site.whatsappExibicao}
             </a>
           </li>
-          <li>
-            <a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener noreferrer" aria-label={`Instagram @${site.instagram}`} className="flex items-center gap-1.5 py-1 hover:underline">
-              <IconeInstagram className="size-4" />
-              @{site.instagram}
-            </a>
-          </li>
+          {site.instagram && (
+            <li>
+              <a href={linkInstagram(site.instagram)} target="_blank" rel="noopener noreferrer" aria-label={`Instagram @${site.instagram}`} className="flex items-center gap-1.5 py-1 hover:underline">
+                <IconeInstagram className="size-4" />
+                @{site.instagram}
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </div>
