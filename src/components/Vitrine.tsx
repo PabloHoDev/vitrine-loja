@@ -47,7 +47,11 @@ export function Vitrine() {
       </ul>
       {atual && (
         <p className="mt-10 text-center">
-          <Link prefetch={false} href={linkCategoria(atual)} className="inline-block rounded-sm border border-tinta px-6 py-3 text-xs tracking-wider uppercase transition hover:bg-tinta hover:text-fundo">
+          <Link
+            prefetch={false}
+            href={linkCategoria(atual)}
+            className="inline-block rounded-sm border border-tinta px-6 py-3 text-xs tracking-wider uppercase transition hover:bg-tinta hover:text-fundo"
+          >
             Ver todas: {atual.nome}
           </Link>
         </p>

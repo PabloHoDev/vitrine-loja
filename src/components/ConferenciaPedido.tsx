@@ -25,7 +25,8 @@ export function ConferenciaPedido() {
   if (!conferencia.valida) {
     return (
       <p role="alert" className="border-l-2 border-destaque bg-superficie px-4 py-3">
-        Este link foi alterado ou tem peças que não existem no catálogo. Não dá para conferir este pedido. Peça à cliente para montar e enviar o pedido de novo pelo site.
+        Este link foi alterado ou tem peças que não existem no catálogo. Não dá para conferir este pedido. Peça à cliente para montar e
+        enviar o pedido de novo pelo site.
       </p>
     );
   }
@@ -36,7 +37,8 @@ export function ConferenciaPedido() {
   return (
     <div className="flex flex-col gap-6">
       <p className="border-l-2 border-tinta-forte bg-superficie px-4 py-3">
-        Valores calculados agora pelo catálogo do site, a partir das peças do pedido. <strong className="font-medium">Cobre por estes valores</strong>, mesmo que a mensagem diga outra coisa.
+        Valores calculados agora pelo catálogo do site, a partir das peças do pedido.{" "}
+        <strong className="font-medium">Cobre por estes valores</strong>, mesmo que a mensagem diga outra coisa.
       </p>
 
       {indisponiveis.length > 0 && (
@@ -88,7 +90,8 @@ export function ConferenciaPedido() {
       )}
 
       <p className="text-xs font-light">
-        Os valores são os de hoje no site. Em pedido enviado antes de uma mudança de preço, vale o que foi combinado na conversa. {site.entrega}
+        Os valores são os de hoje no site. Em pedido enviado antes de uma mudança de preço, vale o que foi combinado na conversa.{" "}
+        {site.entrega}
       </p>
     </div>
   );

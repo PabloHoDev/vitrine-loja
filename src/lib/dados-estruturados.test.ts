@@ -3,7 +3,16 @@ import { site } from "@/config/site";
 import type { Produto } from "@/data/produtos";
 import { jsonLdPeca, serializarJsonLd } from "./dados-estruturados";
 
-const anel: Produto = { ref: "LU-025", slug: "anel-solitario-fino", nome: "Anel solitário fino", categoria: "aneis", preco: 119.9, precoPix: 109.9, disponivel: true, fotos: ["/pecas/lu-025-1.svg"] };
+const anel: Produto = {
+  ref: "LU-025",
+  slug: "anel-solitario-fino",
+  nome: "Anel solitário fino",
+  categoria: "aneis",
+  preco: 119.9,
+  precoPix: 109.9,
+  disponivel: true,
+  fotos: ["/pecas/lu-025-1.svg"],
+};
 
 describe("dados estruturados da peça", () => {
   it("descreve a peça como Product com preço em reais e endereço absoluto", () => {

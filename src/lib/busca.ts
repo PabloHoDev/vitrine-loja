@@ -15,7 +15,9 @@ function palavrasDoMaterial(p: Produto): string {
 
 // Busca no nome, na referência, na categoria e no material: "brincos", "LU-012" e "prata" também funcionam.
 export function buscarPecas(texto: string, pecas: Produto[]): Produto[] {
-  const termos = normalizar(texto).split(/\s+/).filter((t) => t && !PALAVRAS_VAZIAS.has(t));
+  const termos = normalizar(texto)
+    .split(/\s+/)
+    .filter((t) => t && !PALAVRAS_VAZIAS.has(t));
   if (termos.length === 0) return [];
   return pecas.filter((p) => {
     const categoria = categorias.find((c) => c.slug === p.categoria)?.nome ?? "";

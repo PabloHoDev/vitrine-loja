@@ -8,10 +8,25 @@ export type Departamento = {
 };
 
 export const departamentos: Departamento[] = [
-  { slug: "semijoias", nome: "Semijoias", ativo: true, descricao: "Onde a nossa história começa: peças para o seu dia a dia e para as datas que você quer lembrar." },
-  { slug: "maquiagem", nome: "Maquiagem", ativo: false, descricao: "O próximo passo é realçar o que já é seu, com o mesmo cuidado na escolha de cada produto." },
+  {
+    slug: "semijoias",
+    nome: "Semijoias",
+    ativo: true,
+    descricao: "Onde a nossa história começa: peças para o seu dia a dia e para as datas que você quer lembrar.",
+  },
+  {
+    slug: "maquiagem",
+    nome: "Maquiagem",
+    ativo: false,
+    descricao: "O próximo passo é realçar o que já é seu, com o mesmo cuidado na escolha de cada produto.",
+  },
   { slug: "roupas", nome: "Roupas", ativo: false, descricao: "Mais adiante, a mesma elegância natural chega ao que você veste." },
-  { slug: "bolsas", nome: "Bolsas", ativo: false, descricao: "Para completar o visual, bolsas escolhidas com o mesmo olhar das nossas peças." },
+  {
+    slug: "bolsas",
+    nome: "Bolsas",
+    ativo: false,
+    descricao: "Para completar o visual, bolsas escolhidas com o mesmo olhar das nossas peças.",
+  },
 ];
 
 export type Categoria = {

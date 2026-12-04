@@ -25,6 +25,11 @@ test.describe("SEO e compartilhamento", () => {
     expect(resposta.headers()["content-type"]).toBe("image/png");
 
     const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
-    expect(jsonLd).toMatchObject({ "@type": "Product", name: anel.nome, sku: anel.ref, offers: { price: anel.preco.toFixed(2), priceCurrency: "BRL" } });
+    expect(jsonLd).toMatchObject({
+      "@type": "Product",
+      name: anel.nome,
+      sku: anel.ref,
+      offers: { price: anel.preco.toFixed(2), priceCurrency: "BRL" },
+    });
   });
 });
