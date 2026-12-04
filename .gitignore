@@ -4,6 +4,10 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
+# Relatórios dos testes de ponta a ponta
+playwright-report/
+test-results/
+
 # Segredos e anotações locais
 .env*
 *.local.md

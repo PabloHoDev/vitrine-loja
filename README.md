@@ -18,8 +18,8 @@ loja real de semijoias. É a parte pública do sistema: a gestão da loja (venda
 [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio).
 
 > 🚧 **Em construção.** O site, o carrinho, o pedido pelo WhatsApp, a conferência, as imagens de compartilhamento e o
-> SEO técnico já funcionam, com testes e CI. Ainda faltam os testes de ponta a ponta, o site no ar, os prints e a
-> integração com a gestão. O andamento de cada etapa está no [roadmap](docs/ROADMAP.md).
+> SEO técnico já funcionam, com testes de unidade, de ponta a ponta e de acessibilidade na CI. Ainda faltam o site
+> no ar, os prints e a integração com a gestão. O andamento de cada etapa está no [roadmap](docs/ROADMAP.md).
 
 ## O que o site faz
 
@@ -84,8 +84,8 @@ No código:
 | Framework | Next.js 16 (App Router, exportação estática), React 19 |
 | Linguagem | TypeScript |
 | Estilo | Tailwind CSS 4, tokens da marca em `src/app/globals.css` |
-| Testes | Vitest |
-| Qualidade | GitHub Actions: auditoria de dependências, typecheck, testes, build, Gitleaks |
+| Testes | Vitest (regras), Playwright (ponta a ponta, celular e computador), axe-core (WCAG 2.1 AA) |
+| Qualidade | GitHub Actions: auditoria de dependências, typecheck, testes, build, ponta a ponta, acessibilidade, Gitleaks |
 | Hospedagem | Vercel (funciona em qualquer hospedagem estática) |
 
 ## Rodar na sua máquina
@@ -95,8 +95,20 @@ Pré-requisito: Node 24.
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run verificar    # typecheck + testes + build (gera a pasta out/)
+npm run verificar    # typecheck + testes de unidade + build (gera a pasta out/)
+npx playwright install chromium   # só na primeira vez
+npm run e2e          # ponta a ponta e acessibilidade, contra o out/
 ```
+
+## Qualidade
+
+- **Testes de unidade** (Vitest) para todas as regras em `src/lib`.
+- **Testes de ponta a ponta** (Playwright, [ADR 0007](docs/adr/0007-testes-de-ponta-a-ponta.md)) em celular de
+  360 px e computador: pedido completo até a conferência, link adulterado, carrinho salvo, busca, teclado, 404,
+  site sem JavaScript, `robots`, `sitemap`, canônico, imagem de compartilhamento e dados estruturados.
+- **Acessibilidade** automática (axe-core, WCAG 2.1 A/AA) em todas as páginas, com carrinho e busca abertos.
+- **Lighthouse** no celular (4G simulado): desempenho 93 a 95, acessibilidade 100, boas práticas 100 (detalhes no
+  [roadmap](docs/ROADMAP.md)).
 
 Nome da loja, WhatsApp, Instagram, regras de parcelamento e a opção de mostrar preços ficam todos em
 `src/config/site.ts`. Trocar a loja é editar esse arquivo, as cores em `globals.css` e o catálogo.
@@ -113,6 +125,7 @@ src/
   og/               arte das imagens de compartilhamento e fontes (licença OFL)
 scripts/            gerador das ilustrações das peças
 public/pecas/       ilustrações SVG geradas
+e2e/                testes de ponta a ponta e de acessibilidade
 docs/               roadmap e ADRs
 ```
 

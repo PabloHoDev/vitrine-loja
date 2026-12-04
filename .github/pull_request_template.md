@@ -7,6 +7,7 @@ Closes #
 ## Como foi verificado
 
 - [ ] `npm run verificar` (typecheck, testes e build)
+- [ ] `npm run e2e` (ponta a ponta e acessibilidade), se muda tela ou fluxo
 - [ ] `npm run ilustracoes`, se o catálogo mudou
 - [ ] Testado na tela (computador e celular), quando muda interface
 

@@ -8,20 +8,23 @@ import { linkWhatsapp, mensagemPeca } from "@/lib/whatsapp";
 
 const TAMANHOS = "(min-width: 1024px) 25vw, 50vw";
 
-export function CartaoProduto({ produto }: { produto: Produto }) {
+// nivel: o título do cartão segue a hierarquia da página (h2 logo abaixo do h1 da categoria; h3 sob um h2).
+export function CartaoProduto({ produto, nivel = "h3" }: { produto: Produto; nivel?: "h2" | "h3" }) {
+  const Titulo = nivel;
   const link = linkPeca(produto);
   const [primeira, segunda] = produto.fotos;
   return (
     <article className="flex h-full flex-col">
       <Link prefetch={false} href={link} className="group block">
         <div className="relative aspect-square overflow-hidden bg-superficie">
-          <Image src={primeira} alt={produto.nome} fill sizes={TAMANHOS} className="object-cover transition duration-700 ease-suave group-hover:scale-105" />
+          {/* Decorativa: o nome da peça já está escrito dentro do mesmo link. */}
+          <Image src={primeira} alt="" fill sizes={TAMANHOS} className="object-cover transition duration-700 ease-suave group-hover:scale-105" />
           {/* Segunda foto: troca ao passar o mouse. */}
           {segunda && <Image src={segunda} alt="" fill sizes={TAMANHOS} className="object-cover opacity-0 transition duration-700 ease-suave group-hover:scale-105 group-hover:opacity-100" />}
         </div>
-        <h3 className="mt-3 mb-3 text-sm leading-snug">
+        <Titulo className="mt-3 mb-3 text-sm leading-snug">
           <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 ease-suave group-hover:bg-[length:100%_1px]">{produto.nome}</span>
-        </h3>
+        </Titulo>
       </Link>
       <div className="mt-auto">
         {site.mostrarPrecos && (
@@ -40,10 +43,10 @@ export function CartaoProduto({ produto }: { produto: Produto }) {
           href={linkWhatsapp(mensagemPeca(produto))}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Pedir pelo WhatsApp: ${produto.nome}`}
           className="mt-1 block py-2 text-center text-xs underline underline-offset-4 transition-colors hover:text-destaque-texto"
         >
-          ou pedir pelo WhatsApp
+          {/* O nome acessível começa pelo texto visível (WCAG 2.5.3) e completa com a peça, só para leitor de tela. */}
+          ou pedir pelo WhatsApp<span className="sr-only">: {produto.nome}</span>
         </a>
       </div>
     </article>

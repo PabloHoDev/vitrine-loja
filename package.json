@@ -13,8 +13,10 @@
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "e2e": "playwright test",
     "verificar": "npm run typecheck && npm run test && npm run build",
-    "ilustracoes": "node scripts/gerar-ilustracoes.mts"
+    "ilustracoes": "node scripts/gerar-ilustracoes.mts",
+    "servir": "node scripts/servir.mts"
   },
   "dependencies": {
     "next": "^16.4.6",
@@ -22,6 +24,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",

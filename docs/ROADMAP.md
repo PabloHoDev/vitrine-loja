@@ -4,8 +4,8 @@ Atualizado em 03/12/2026.
 
 ## Onde estamos
 
-V1, A1, C1 e V2 concluídas. Etapa **V3 · Conteúdo, SEO e documentação** em revisão (PR aberto). Próximo passo:
-V4 · Qualidade (testes de ponta a ponta, acessibilidade automatizada e Lighthouse).
+V1 a V3 concluídas. Etapa **V4 · Qualidade** em revisão (PR aberto). Próximo passo: V5 · Deploy na Vercel, que é
+ação em produção e precisa de autorização.
 
 ## Etapas
 
@@ -17,8 +17,8 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 | A1 | Abertura pública: varredura, histórico novo, README "em construção", CONTRIBUTING, SECURITY, templates, Gitleaks e actions por SHA | ✅ |
 | C1 | Endurecimento pós-auditoria: nome da peça escapado no SVG, `next` mínimo 16.4.6 | ✅ |
 | V2 | Identidade visual: refinar ilustrações e monograma, ícones (Apple, manifest), imagem de compartilhamento | ✅ |
-| V3 | Conteúdo, SEO e documentação: aviso de loja fictícia, Instagram opcional, canônicos, `robots`/`sitemap`, JSON-LD e ADRs | 🔄 em revisão |
-| V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | ⏳ |
+| V3 | Conteúdo, SEO e documentação: aviso de loja fictícia, Instagram opcional, canônicos, `robots`/`sitemap`, JSON-LD e ADRs | ✅ |
+| V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | 🔄 em revisão |
 | V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | ⏳ |
 | V6 | README final com prints e nova varredura antes da v1.0.0 | ⏳ |
 | V7 | Integração com a gestão: o catálogo vem da API pública da [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio) no build | ⏳ |
@@ -83,6 +83,28 @@ Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. C
 - [ ] Texto alternativo próprio na imagem de compartilhamento de cada peça: bloqueado pelo Next 16 com
       `output: "export"` (ver ADR 0005)
 
+### V4 · Qualidade
+
+- [x] Playwright com 40 testes de ponta a ponta em dois aparelhos (celular 360 px e computador): pedido completo
+      até a conferência, link adulterado, carrinho salvo, busca, menu, teclado, 404, site sem JavaScript e SEO
+- [x] axe-core: WCAG 2.1 A/AA e ordem dos títulos em todas as páginas, com carrinho e busca abertos
+- [x] Correções de acessibilidade achadas pelos testes: link "ou pedir pelo WhatsApp" (WCAG 2.5.3), imagem
+      redundante nos cartões e títulos pulando de `h1` para `h3` na categoria
+- [x] Link "Pular para o conteúdo" como primeiro item focável
+- [x] Servidor estático de teste próprio (`scripts/servir.mts`), com gzip e os tipos da hospedagem
+- [x] Job de ponta a ponta na CI, com o relatório guardado quando falha
+- [x] ADR 0007; README, CONTRIBUTING, `CLAUDE.md` e template de PR atualizados
+
+Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
+
+| Página | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Início | 93 | 100 | 100 | 69* | 3,3 s | 0 |
+| Categoria | 95 | 100 | 100 | 69* | 3,0 s | 0 |
+| Peça | 95 | 100 | 100 | 69* | 3,0 s | 0 |
+
+\* SEO 69 só pelo `noindex` proposital da demonstração (ADR 0006).
+
 ## Determinado
 
 | Decisão | Data |
@@ -95,15 +117,17 @@ Auditoria de segurança de 03/12/2026: nenhum achado crítico, alto ou médio. C
 | Imagens de compartilhamento geradas no build, sem biblioteca nova (`next/og`); fontes versionadas com licença OFL | 03/12/2026 |
 | Demonstração não indexada, com faixa de aviso e sem perfil social (ADR 0006) | 03/12/2026 |
 | Decisões de arquitetura registradas como ADR em `docs/adr/` | 03/12/2026 |
+| Testes de ponta a ponta com Playwright e axe-core, só como dependências de desenvolvimento (ADR 0007) | 03/12/2026 |
 | `next` atualizado para 16.4.6 (avisos de segurança até a 16.4.4) | 30/11/2026 |
 
 ## A determinar
 
-- **Biblioteca de testes de ponta a ponta (V4).** Recomendação: Playwright, padrão de mercado e com bom suporte a
-  celular. Biblioteca nova: precisa de ok.
 - **Endereço da vitrine (V5).** Hoje `site.url` aponta para `vitrine-loja.vercel.app`, a confirmar no deploy.
 
 ## Riscos
+
+- **LCP de ~3 s no celular (meta "bom": 2,5 s).** Medido localmente com 4G simulado. Medir de novo no site no ar
+  (V5, com CDN e brotli) antes de otimizar; se continuar acima, investigar a troca de fonte no primeiro texto.
 
 - **Contato fictício.** O WhatsApp `(11) 90000-0000` não pertence a ninguém; a faixa de demonstração avisa.
   O Instagram inventado foi retirado na V3 (ADR 0006).
