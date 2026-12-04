@@ -53,7 +53,11 @@ export function Assinatura({ nome }: { nome: string }) {
     <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
       <img src={monograma()} width={56} height={56} alt="" />
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <span style={{ fontFamily: "Fraunces", fontWeight: 500, fontSize: 30, letterSpacing: 4, textTransform: "uppercase", color: COR.tinta }}>{nome}</span>
+        <span
+          style={{ fontFamily: "Fraunces", fontWeight: 500, fontSize: 30, letterSpacing: 4, textTransform: "uppercase", color: COR.tinta }}
+        >
+          {nome}
+        </span>
         <span style={{ fontFamily: "Manrope", fontSize: 18, color: COR.destaqueTexto }}>Loja fictícia · projeto de portfólio</span>
       </div>
     </div>

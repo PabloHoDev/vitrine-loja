@@ -46,7 +46,10 @@ export function mensagemCarrinho(linhas: LinhaCarrinho[]): string {
     return `• ${quantidade}x ${produto.nome} (ref. ${produto.ref})${preco}`;
   });
   const partes = [`Olá, ${site.responsavel}! Vi no site e gostaria de fazer este pedido:`, pecas.join("\n")];
-  if (site.mostrarPrecos) partes.push(`Total estimado: ${moeda.format(total(linhas))} no cartão (${parcelado(total(linhas))}) ou ${moeda.format(totalPix(linhas))} no Pix`);
+  if (site.mostrarPrecos)
+    partes.push(
+      `Total estimado: ${moeda.format(total(linhas))} no cartão (${parcelado(total(linhas))}) ou ${moeda.format(totalPix(linhas))} no Pix`,
+    );
   if (linhas.some((l) => pedeTamanho(l.produto))) partes.push("Queria combinar o tamanho dos anéis.");
   partes.push("Pode confirmar a disponibilidade, o prazo e a entrega?");
   partes.push(`Conferência do pedido (${site.marca.para}):\n${linkConferencia(linhas)}`);
@@ -61,7 +64,13 @@ export function lerSalvo(texto: string | null): ItemCarrinho[] {
     if (!Array.isArray(dados)) return [];
     return dados.flatMap((d) => {
       const item = d as Partial<ItemCarrinho>;
-      if (typeof item?.ref !== "string" || typeof item?.quantidade !== "number" || !Number.isInteger(item.quantidade) || item.quantidade < 1) return [];
+      if (
+        typeof item?.ref !== "string" ||
+        typeof item?.quantidade !== "number" ||
+        !Number.isInteger(item.quantidade) ||
+        item.quantidade < 1
+      )
+        return [];
       return [{ ref: item.ref, quantidade: Math.min(item.quantidade, MAX_POR_PECA) }];
     });
   } catch {

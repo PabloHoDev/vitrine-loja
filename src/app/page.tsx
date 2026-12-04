@@ -26,20 +26,25 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-superficie">
-        <Monograma className="monograma-fundo pointer-events-none absolute top-8 left-1/2 w-[34rem] max-w-none -translate-x-1/2 opacity-[0.09] sm:w-[44rem] lg:left-1/4"
-        />
+        <Monograma className="monograma-fundo pointer-events-none absolute top-8 left-1/2 w-[34rem] max-w-none -translate-x-1/2 opacity-[0.09] sm:w-[44rem] lg:left-1/4" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:gap-14 lg:py-20">
           <div className="text-center lg:text-left">
             <p className="entrar text-xs font-medium tracking-[0.35em] text-destaque-texto uppercase">{site.cidade}</p>
             <h1 className="entrar mt-5 font-serif text-5xl leading-tight font-medium [--atraso:0.1s] sm:text-6xl xl:text-7xl">
               <span className="sr-only">Sua versão em forma de semijoias</span>
               <span aria-hidden="true">
-                Sua versão em forma de <span className="block h-[1.25em] overflow-hidden"><PalavraGirando /></span>
+                Sua versão em forma de{" "}
+                <span className="block h-[1.25em] overflow-hidden">
+                  <PalavraGirando />
+                </span>
               </span>
             </h1>
             <p className="entrar mt-5 text-lg font-light [--atraso:0.2s]">{site.assinatura}</p>
             <div className="entrar mt-8 flex flex-col items-center justify-center gap-3 [--atraso:0.3s] sm:flex-row lg:justify-start">
-              <a href="#categorias" className="w-full rounded-sm bg-tinta px-8 py-3.5 text-center text-sm tracking-wider text-fundo uppercase transition duration-300 hover:bg-tinta-forte active:scale-[0.98] sm:w-auto">
+              <a
+                href="#categorias"
+                className="w-full rounded-sm bg-tinta px-8 py-3.5 text-center text-sm tracking-wider text-fundo uppercase transition duration-300 hover:bg-tinta-forte active:scale-[0.98] sm:w-auto"
+              >
                 Ver as peças
               </a>
               <a
@@ -53,7 +58,14 @@ export default function Home() {
             </div>
           </div>
           <div className="entrar relative mx-auto aspect-square w-full max-w-md overflow-hidden [--atraso:0.25s] lg:max-w-none">
-            <Image src="/pecas/lu-019-2.svg" alt="Ilustração de um colar com pingente de pérola" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image
+              src="/pecas/lu-019-2.svg"
+              alt="Ilustração de um colar com pingente de pérola"
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
@@ -70,9 +82,19 @@ export default function Home() {
             const total = produtosDisponiveis.filter((p) => p.categoria === c.slug).length;
             return (
               <li key={c.slug}>
-                <Link prefetch={false} href={linkCategoria(c)} className="bloco-categoria group flex h-full flex-col bg-superficie text-center">
+                <Link
+                  prefetch={false}
+                  href={linkCategoria(c)}
+                  className="bloco-categoria group flex h-full flex-col bg-superficie text-center"
+                >
                   <span className="relative block aspect-square overflow-hidden">
-                    <Image src={c.capa} alt="" fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover transition duration-1000 ease-suave group-hover:scale-105" />
+                    <Image
+                      src={c.capa}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 33vw, 50vw"
+                      className="object-cover transition duration-1000 ease-suave group-hover:scale-105"
+                    />
                   </span>
                   <span className="flex flex-1 flex-col justify-center gap-1 px-2 py-4">
                     <span className="font-serif text-xl font-medium sm:text-2xl">{c.nome}</span>
@@ -115,7 +137,11 @@ export default function Home() {
           <ol className="revelar-grupo mt-10 grid gap-4 md:grid-cols-3">
             {dicas.map((dica, i) => (
               <li key={dica.slug}>
-                <Link prefetch={false} href={`/dicas#${dica.slug}`} className="flex h-full flex-col gap-2 border border-linha/50 bg-fundo p-6 transition duration-500 ease-suave hover:-translate-y-1 hover:border-tinta">
+                <Link
+                  prefetch={false}
+                  href={`/dicas#${dica.slug}`}
+                  className="flex h-full flex-col gap-2 border border-linha/50 bg-fundo p-6 transition duration-500 ease-suave hover:-translate-y-1 hover:border-tinta"
+                >
                   <span className="font-serif text-3xl text-destaque-texto italic">{i + 1}</span>
                   <span className="font-serif text-2xl leading-tight font-medium">{dica.titulo}</span>
                   <span className="font-light">{dica.resumo}</span>
@@ -138,7 +164,9 @@ export default function Home() {
         <ol className="revelar-grupo mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {departamentos.map((d, i) => (
             <li key={d.slug}>
-              <div className={`flex h-full flex-col gap-3 border p-7 transition duration-500 ease-suave hover:-translate-y-1 ${d.ativo ? "border-tinta bg-superficie" : "border-linha/50 hover:border-tinta"}`}>
+              <div
+                className={`flex h-full flex-col gap-3 border p-7 transition duration-500 ease-suave hover:-translate-y-1 ${d.ativo ? "border-tinta bg-superficie" : "border-linha/50 hover:border-tinta"}`}
+              >
                 <p className="text-xs font-medium tracking-[0.2em] text-destaque-texto uppercase">
                   Capítulo {i + 1} · {d.ativo ? "Agora" : "Em preparação"}
                 </p>

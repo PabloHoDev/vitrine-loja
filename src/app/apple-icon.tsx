@@ -9,11 +9,9 @@ export const dynamic = "force-static";
 
 export default function IconeApple() {
   return new ImageResponse(
-    (
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: COR.tinta }}>
-        <img src={monograma(COR.fundo)} width={132} height={132} alt="" />
-      </div>
-    ),
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: COR.tinta }}>
+      <img src={monograma(COR.fundo)} width={132} height={132} alt="" />
+    </div>,
     size,
   );
 }

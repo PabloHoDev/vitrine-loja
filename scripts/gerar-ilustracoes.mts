@@ -25,7 +25,14 @@ function normalizar(texto: string): string {
 
 function tipoDa(p: Produto): Tipo {
   if (p.categoria !== "prata") {
-    const porCategoria: Record<string, Tipo> = { brincos: "brinco", argolas: "argola", colares: "colar", aneis: "anel", pulseiras: "pulseira", conjuntos: "conjunto" };
+    const porCategoria: Record<string, Tipo> = {
+      brincos: "brinco",
+      argolas: "argola",
+      colares: "colar",
+      aneis: "anel",
+      pulseiras: "pulseira",
+      conjuntos: "conjunto",
+    };
     return porCategoria[p.categoria];
   }
   const nome = normalizar(p.nome);
@@ -35,7 +42,17 @@ function tipoDa(p: Produto): Tipo {
 
 function motivoDa(p: Produto): Motivo {
   const nome = normalizar(p.nome);
-  const pares: [string, Motivo][] = [["coracao", "coracao"], ["gota", "gota"], ["perola", "perola"], ["estrela", "estrela"], ["lua", "lua"], ["flor", "flor"], ["ponto de luz", "pedra"], ["oval", "pedra"], ["solitario", "pedra"]];
+  const pares: [string, Motivo][] = [
+    ["coracao", "coracao"],
+    ["gota", "gota"],
+    ["perola", "perola"],
+    ["estrela", "estrela"],
+    ["lua", "lua"],
+    ["flor", "flor"],
+    ["ponto de luz", "pedra"],
+    ["oval", "pedra"],
+    ["solitario", "pedra"],
+  ];
   return pares.find(([palavra]) => nome.includes(palavra))?.[1] ?? "liso";
 }
 
@@ -52,7 +69,9 @@ function semente(ref: string): number {
 }
 
 function pontos(xs: [number, number][], r: number, cor: string): string {
-  return xs.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${cor}" stroke="url(#metal)" stroke-width="1.5"/>`).join("");
+  return xs
+    .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${cor}" stroke="url(#metal)" stroke-width="1.5"/>`)
+    .join("");
 }
 
 // Desenha o motivo centrado em (x, y), com tamanho t.
@@ -64,7 +83,12 @@ function motivo(m: Motivo, x: number, y: number, t: number, pedra: string, crave
     case "gota":
       return `<path d="M${x} ${y - t} C${x + t * 0.25} ${y - t * 0.3} ${x + t * 0.75} ${y + t * 0.1} ${x + t * 0.75} ${y + t * 0.5} A${t * 0.75} ${t * 0.75} 0 0 1 ${x - t * 0.75} ${y + t * 0.5} C${x - t * 0.75} ${y + t * 0.1} ${x - t * 0.25} ${y - t * 0.3} ${x} ${y - t}Z" fill="${pedra === PEDRAS.clara ? "url(#metal)" : pedra}" stroke="url(#metal)" stroke-width="${t * 0.12}"/>`;
     case "perola":
-      return `<circle cx="${x}" cy="${y}" r="${t * 0.75}" fill="url(#perola)"/>` + (cravejado ? `<circle cx="${x}" cy="${y}" r="${t * 0.95}" fill="none" stroke="url(#pedra)" stroke-width="${t * 0.18}" stroke-dasharray="${t * 0.12} ${t * 0.1}"/>` : "");
+      return (
+        `<circle cx="${x}" cy="${y}" r="${t * 0.75}" fill="url(#perola)"/>` +
+        (cravejado
+          ? `<circle cx="${x}" cy="${y}" r="${t * 0.95}" fill="none" stroke="url(#pedra)" stroke-width="${t * 0.18}" stroke-dasharray="${t * 0.12} ${t * 0.1}"/>`
+          : "")
+      );
     case "estrela": {
       const vertices = Array.from({ length: 10 }, (_, i) => {
         const raio = i % 2 === 0 ? t : t * 0.42;
@@ -121,51 +145,101 @@ function peca(p: Produto): string {
 
   switch (tipoDa(p)) {
     case "brinco":
-      return [-110, 110].map((dx) => `<circle cx="${c + dx}" cy="${c - 130}" r="16" fill="url(#metal)"/><path d="M${c + dx} ${c - 114} v44" stroke="url(#fio)" stroke-width="6"/>${pendurado(m === "liso" ? "gota" : m, c + dx, c - 72, 78, pedra, cravejado)}`).join("");
+      return [-110, 110]
+        .map(
+          (dx) =>
+            `<circle cx="${c + dx}" cy="${c - 130}" r="16" fill="url(#metal)"/><path d="M${c + dx} ${c - 114} v44" stroke="url(#fio)" stroke-width="6"/>${pendurado(m === "liso" ? "gota" : m, c + dx, c - 72, 78, pedra, cravejado)}`,
+        )
+        .join("");
     case "argola": {
       const r = nome.includes("grande") ? 150 : nome.includes("pequena") || nome.includes("2 cm") ? 95 : 120;
       const espessura = nome.includes("larga") || nome.includes("tubo") ? 22 : nome.includes("fina") ? 7 : 13;
-      return [-130, 130].map((dx) => {
-        const x = c + dx;
-        let s = `<ellipse cx="${x}" cy="${c}" rx="${r * 0.72}" ry="${r}" fill="none" stroke="url(#metal)" stroke-width="${espessura}"/>`;
-        if (nome.includes("dupla")) s += `<ellipse cx="${x + 14}" cy="${c + 10}" rx="${r * 0.62}" ry="${r * 0.9}" fill="none" stroke="url(#metal)" stroke-width="${espessura * 0.7}"/>`;
-        if (nome.includes("torcida")) s += `<ellipse cx="${x}" cy="${c}" rx="${r * 0.72}" ry="${r}" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="${espessura * 0.4}" stroke-dasharray="10 12"/>`;
-        if (cravejado) s += `<ellipse cx="${x}" cy="${c}" rx="${r * 0.72}" ry="${r}" fill="none" stroke="url(#pedra)" stroke-width="${espessura * 0.6}" stroke-dasharray="3 9"/>`;
-        if (m !== "liso") s += motivo(m, x, c + r + 30, 34, pedra, cravejado);
-        return s;
-      }).join("");
+      return [-130, 130]
+        .map((dx) => {
+          const x = c + dx;
+          let s = `<ellipse cx="${x}" cy="${c}" rx="${r * 0.72}" ry="${r}" fill="none" stroke="url(#metal)" stroke-width="${espessura}"/>`;
+          if (nome.includes("dupla"))
+            s += `<ellipse cx="${x + 14}" cy="${c + 10}" rx="${r * 0.62}" ry="${r * 0.9}" fill="none" stroke="url(#metal)" stroke-width="${espessura * 0.7}"/>`;
+          if (nome.includes("torcida"))
+            s += `<ellipse cx="${x}" cy="${c}" rx="${r * 0.72}" ry="${r}" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="${espessura * 0.4}" stroke-dasharray="10 12"/>`;
+          if (cravejado)
+            s += `<ellipse cx="${x}" cy="${c}" rx="${r * 0.72}" ry="${r}" fill="none" stroke="url(#pedra)" stroke-width="${espessura * 0.6}" stroke-dasharray="3 9"/>`;
+          if (m !== "liso") s += motivo(m, x, c + r + 30, 34, pedra, cravejado);
+          return s;
+        })
+        .join("");
     }
     case "colar": {
       const curva = fio([200, 230], [c, 640], [600, 230]);
       const [bx, by] = curva.base;
-      if (nome.includes("riviera")) return corrente(curva.d) + pontos(Array.from({ length: 15 }, (_, i) => curva.em((i + 3) / 20)), 13, "url(#pedra)");
+      if (nome.includes("riviera"))
+        return (
+          corrente(curva.d) +
+          pontos(
+            Array.from({ length: 15 }, (_, i) => curva.em((i + 3) / 20)),
+            13,
+            "url(#pedra)",
+          )
+        );
       const elo = `<path d="M${bx} ${by} v20" stroke="url(#fio)" stroke-width="5"/>`;
-      if (nome.includes("medalha")) return corrente(curva.d) + elo + `<circle cx="${bx}" cy="${by + 82}" r="62" fill="url(#metal)"/>` + motivo("estrela", bx, by + 82, 34, pedra, true);
+      if (nome.includes("medalha"))
+        return (
+          corrente(curva.d) +
+          elo +
+          `<circle cx="${bx}" cy="${by + 82}" r="62" fill="url(#metal)"/>` +
+          motivo("estrela", bx, by + 82, 34, pedra, true)
+        );
       return corrente(curva.d) + elo + pendurado(m === "liso" ? "pedra" : m, bx, by + 18, 72, pedra, cravejado);
     }
     case "anel": {
       let s = `<ellipse cx="${c}" cy="${c + 60}" rx="150" ry="62" fill="none" stroke="url(#metal)" stroke-width="${nome.includes("trama") ? 26 : 18}"/>`;
-      if (nome.includes("trama") || nome.includes("tricolor")) s += `<ellipse cx="${c}" cy="${c + 60}" rx="150" ry="62" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="8" stroke-dasharray="14 10"/>`;
+      if (nome.includes("trama") || nome.includes("tricolor"))
+        s += `<ellipse cx="${c}" cy="${c + 60}" rx="150" ry="62" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="8" stroke-dasharray="14 10"/>`;
       if (nome.includes("alianca") || nome.includes("aparador")) {
-        if (cravejado) s += `<path d="M${c - 120} ${c + 98} Q${c} ${c + 150} ${c + 120} ${c + 98}" fill="none" stroke="url(#pedra)" stroke-width="12" stroke-dasharray="4 10" stroke-linecap="round"/>`;
+        if (cravejado)
+          s += `<path d="M${c - 120} ${c + 98} Q${c} ${c + 150} ${c + 120} ${c + 98}" fill="none" stroke="url(#pedra)" stroke-width="12" stroke-dasharray="4 10" stroke-linecap="round"/>`;
         return s;
       }
       return s + motivo(m === "liso" ? "pedra" : m, c, c - 25, 66, pedra, cravejado);
     }
     case "pulseira": {
       let s = `<ellipse cx="${c}" cy="${c}" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="${nome.includes("bracelete") ? 24 : 8}" ${nome.includes("aberto") ? 'stroke-dasharray="1200 180"' : ""}/>`;
-      if (nome.includes("elos")) s += `<ellipse cx="${c}" cy="${c}" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="16" stroke-dasharray="18 10" opacity="0.7"/>`;
-      if (cravejado) s += `<ellipse cx="${c}" cy="${c}" rx="220" ry="130" fill="none" stroke="url(#pedra)" stroke-width="${nome.includes("bracelete") ? 12 : 16}" stroke-dasharray="4 14"/>`;
-      if (m === "perola") return s + pontos(Array.from({ length: 14 }, (_, i) => { const a = (Math.PI * 2 * i) / 14; return [c + 220 * Math.cos(a), c + 130 * Math.sin(a)] as [number, number]; }), 17, "url(#perola)");
-      if (m !== "liso") s += `<path d="M${c} ${c + 130} v24" stroke="url(#fio)" stroke-width="5"/>` + motivo(m, c, c + 190, 42, pedra, cravejado);
+      if (nome.includes("elos"))
+        s += `<ellipse cx="${c}" cy="${c}" rx="220" ry="130" fill="none" stroke="url(#metal)" stroke-width="16" stroke-dasharray="18 10" opacity="0.7"/>`;
+      if (cravejado)
+        s += `<ellipse cx="${c}" cy="${c}" rx="220" ry="130" fill="none" stroke="url(#pedra)" stroke-width="${nome.includes("bracelete") ? 12 : 16}" stroke-dasharray="4 14"/>`;
+      if (m === "perola")
+        return (
+          s +
+          pontos(
+            Array.from({ length: 14 }, (_, i) => {
+              const a = (Math.PI * 2 * i) / 14;
+              return [c + 220 * Math.cos(a), c + 130 * Math.sin(a)] as [number, number];
+            }),
+            17,
+            "url(#perola)",
+          )
+        );
+      if (m !== "liso")
+        s += `<path d="M${c} ${c + 130} v24" stroke="url(#fio)" stroke-width="5"/>` + motivo(m, c, c + 190, 42, pedra, cravejado);
       return s;
     }
     case "conjunto": {
       const curva = fio([230, 190], [c, 500], [570, 190]);
       const [bx, by] = curva.base;
       const pingente = m === "liso" ? "pedra" : m;
-      const brincos = [-160, 160].map((dx) => `<circle cx="${c + dx}" cy="${c + 150}" r="11" fill="url(#metal)"/>${pendurado(pingente, c + dx, c + 158, 40, pedra, cravejado)}`).join("");
-      return corrente(curva.d, 5) + `<path d="M${bx} ${by} v16" stroke="url(#fio)" stroke-width="4"/>` + pendurado(pingente, bx, by + 14, 56, pedra, cravejado) + brincos;
+      const brincos = [-160, 160]
+        .map(
+          (dx) =>
+            `<circle cx="${c + dx}" cy="${c + 150}" r="11" fill="url(#metal)"/>${pendurado(pingente, c + dx, c + 158, 40, pedra, cravejado)}`,
+        )
+        .join("");
+      return (
+        corrente(curva.d, 5) +
+        `<path d="M${bx} ${by} v16" stroke="url(#fio)" stroke-width="4"/>` +
+        pendurado(pingente, bx, by + 14, 56, pedra, cravejado) +
+        brincos
+      );
     }
   }
 }
@@ -182,7 +256,12 @@ function svg(p: Produto, vista: number): string {
   let estado = s;
   const sorteio = () => (estado = (estado * 1103515245 + 12345) % 2147483648) / 2147483648;
   const brilhos = escuroFundo
-    ? Array.from({ length: 7 }, () => { const x = Math.round(60 + sorteio() * 680); const y = Math.round(60 + sorteio() * 680); const r = Math.round(5 + sorteio() * 6); return `<path d="M${x} ${y - r} L${x + 2} ${y - 2} L${x + r} ${y} L${x + 2} ${y + 2} L${x} ${y + r} L${x - 2} ${y + 2} L${x - r} ${y} L${x - 2} ${y - 2}Z" fill="#f6e3b0" opacity="0.5"/>`; }).join("")
+    ? Array.from({ length: 7 }, () => {
+        const x = Math.round(60 + sorteio() * 680);
+        const y = Math.round(60 + sorteio() * 680);
+        const r = Math.round(5 + sorteio() * 6);
+        return `<path d="M${x} ${y - r} L${x + 2} ${y - 2} L${x + r} ${y} L${x + 2} ${y + 2} L${x} ${y + r} L${x - 2} ${y + 2} L${x - r} ${y} L${x - 2} ${y - 2}Z" fill="#f6e3b0" opacity="0.5"/>`;
+      }).join("")
     : "";
   const escala = vista === 2 ? 1.4 : 1.3;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LADO} ${LADO}" width="${LADO}" height="${LADO}" role="img">

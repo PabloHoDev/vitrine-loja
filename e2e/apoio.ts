@@ -17,6 +17,9 @@ export const colar = peca("LU-019");
 
 // Valor como o site mostra, aceitando o espaço especial que o Intl usa depois do "R$".
 export function reais(valor: number): RegExp {
-  const texto = valor.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const texto = valor
+    .toFixed(2)
+    .replace(".", ",")
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   return new RegExp(`R\\$\\s${texto.replace(".", "\\.")}`);
 }

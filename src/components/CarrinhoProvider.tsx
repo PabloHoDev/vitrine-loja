@@ -85,7 +85,11 @@ export function CarrinhoProvider({ children }: { children: React.ReactNode }) {
           {linhas.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
               <p className="font-light">Seu carrinho está vazio.</p>
-              <button type="button" onClick={fechar} className="rounded-sm bg-tinta px-6 py-3 text-xs tracking-wider text-fundo uppercase hover:bg-tinta-forte">
+              <button
+                type="button"
+                onClick={fechar}
+                className="rounded-sm bg-tinta px-6 py-3 text-xs tracking-wider text-fundo uppercase hover:bg-tinta-forte"
+              >
                 Continuar vendo as peças
               </button>
             </div>
@@ -107,18 +111,33 @@ export function CarrinhoProvider({ children }: { children: React.ReactNode }) {
                     </div>
                     <div className="mt-3 flex items-center justify-between gap-3">
                       <div className="flex items-center border border-linha">
-                        <button type="button" aria-label={`Diminuir quantidade: ${produto.nome}`} onClick={() => setItens((a) => alterar(a, produto.ref, quantidade - 1))} className="size-9 hover:bg-superficie">
+                        <button
+                          type="button"
+                          aria-label={`Diminuir quantidade: ${produto.nome}`}
+                          onClick={() => setItens((a) => alterar(a, produto.ref, quantidade - 1))}
+                          className="size-9 hover:bg-superficie"
+                        >
                           −
                         </button>
                         <span aria-live="polite" className="w-8 text-center text-sm">
                           {quantidade}
                         </span>
-                        <button type="button" aria-label={`Aumentar quantidade: ${produto.nome}`} onClick={() => setItens((a) => alterar(a, produto.ref, quantidade + 1))} className="size-9 hover:bg-superficie">
+                        <button
+                          type="button"
+                          aria-label={`Aumentar quantidade: ${produto.nome}`}
+                          onClick={() => setItens((a) => alterar(a, produto.ref, quantidade + 1))}
+                          className="size-9 hover:bg-superficie"
+                        >
                           +
                         </button>
                       </div>
                       {site.mostrarPrecos && <p className="font-medium">{moeda.format(produto.preco * quantidade)}</p>}
-                      <button type="button" onClick={() => setItens((a) => alterar(a, produto.ref, 0))} aria-label={`Remover: ${produto.nome}`} className="text-xs underline underline-offset-4 hover:text-destaque-texto">
+                      <button
+                        type="button"
+                        onClick={() => setItens((a) => alterar(a, produto.ref, 0))}
+                        aria-label={`Remover: ${produto.nome}`}
+                        className="text-xs underline underline-offset-4 hover:text-destaque-texto"
+                      >
                         Remover
                       </button>
                     </div>
@@ -145,7 +164,8 @@ export function CarrinhoProvider({ children }: { children: React.ReactNode }) {
                   Finalizar pelo WhatsApp
                 </a>
                 <p className="mt-3 text-xs font-light">
-                  O pagamento não é feito no site. {site.pagamento} A {site.responsavel} confirma a disponibilidade, o prazo, o pagamento e a entrega na conversa.
+                  O pagamento não é feito no site. {site.pagamento} A {site.responsavel} confirma a disponibilidade, o prazo, o pagamento e
+                  a entrega na conversa.
                 </p>
               </div>
             </>
