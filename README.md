@@ -17,9 +17,13 @@ Esta é a versão genérica, com a marca fictícia **Luzir Semijoias** e produto
 loja real de semijoias. É a parte pública do sistema: a gestão da loja (vendas, estoque, caixa) está em
 [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio).
 
+**No ar:** [vitrine-loja-crowstack.vercel.app](https://vitrine-loja-crowstack.vercel.app) (loja fictícia: os pedidos
+não chegam a ninguém).
+
 > 🚧 **Em construção.** O site, o carrinho, o pedido pelo WhatsApp, a conferência, as imagens de compartilhamento e o
-> SEO técnico já funcionam, com testes de unidade, de ponta a ponta e de acessibilidade na CI. Ainda faltam o site
-> no ar, os prints e a integração com a gestão. O andamento de cada etapa está no [roadmap](docs/ROADMAP.md).
+> SEO técnico já funcionam e estão publicados, com testes de unidade, de ponta a ponta e de acessibilidade na CI, e
+> conferência dos cabeçalhos de segurança no site no ar. Ainda faltam os prints e a integração com a gestão. O
+> andamento de cada etapa está no [roadmap](docs/ROADMAP.md).
 
 ## O que o site faz
 
