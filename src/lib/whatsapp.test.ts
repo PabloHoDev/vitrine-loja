@@ -14,8 +14,8 @@ describe("link do WhatsApp", () => {
   });
 
   it("concorda o artigo com o nome da marca", () => {
-    expect(mensagemGeral()).toContain("Vi o site do Ateliê Lume");
-    expect(site.marca).toEqual({ de: "do Ateliê Lume", para: "para o Ateliê Lume", a: "ao Ateliê Lume" });
+    expect(mensagemGeral()).toContain("Vi o site da Luzir");
+    expect(site.marca).toEqual({ de: "da Luzir", para: "para a Luzir", a: "à Luzir" });
   });
 
   it("identifica a peça na mensagem", () => {

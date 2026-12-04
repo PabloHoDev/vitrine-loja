@@ -4,8 +4,9 @@ Atualizado em 03/12/2026.
 
 ## Onde estamos
 
-V1 a V3 concluídas. Etapa **V4 · Qualidade** em revisão (PR aberto). Próximo passo: V5 · Deploy na Vercel, que é
-ação em produção e precisa de autorização.
+V1 a V4 concluídas. Ajuste **A2 · Marca e endereço** em revisão (PR aberto): a marca fictícia passa a ser
+**Luzir Semijoias** e o endereço oficial `vitrine-loja-crowstack.vercel.app`. Próximo passo: V5 · Deploy na Vercel,
+que é ação em produção e precisa de autorização.
 
 ## Etapas
 
@@ -18,7 +19,8 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 | C1 | Endurecimento pós-auditoria: nome da peça escapado no SVG, `next` mínimo 16.4.6 | ✅ |
 | V2 | Identidade visual: refinar ilustrações e monograma, ícones (Apple, manifest), imagem de compartilhamento | ✅ |
 | V3 | Conteúdo, SEO e documentação: aviso de loja fictícia, Instagram opcional, canônicos, `robots`/`sitemap`, JSON-LD e ADRs | ✅ |
-| V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | 🔄 em revisão |
+| V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | ✅ |
+| A2 | Marca e endereço: "Ateliê Lume" (nome já em uso) vira **Luzir Semijoias**; endereço oficial `vitrine-loja-crowstack.vercel.app` | 🔄 em revisão |
 | V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | ⏳ |
 | V6 | README final com prints e nova varredura antes da v1.0.0 | ⏳ |
 | V7 | Integração com a gestão: o catálogo vem da API pública da [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio) no build | ⏳ |
@@ -109,7 +111,9 @@ Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
 
 | Decisão | Data |
 |---|---|
-| Marca fictícia **Ateliê Lume**, a mesma da gestão; prefixo de referência `LU-` | 30/11/2026 |
+| Marca fictícia **Ateliê Lume**, a mesma da gestão; prefixo de referência `LU-` (substituída em 04/12/2026) | 30/11/2026 |
+| Marca renomeada para **Luzir Semijoias**: "Ateliê Lume" já era usado por um site de arquitetura. Prefixo `LU-`, monograma e ilustrações mantidos | 04/12/2026 |
+| Endereço oficial `vitrine-loja-crowstack.vercel.app`: `vitrine-loja.vercel.app` já pertence a outro site | 04/12/2026 |
 | Imagens das peças: ilustrações SVG geradas por código (sem licença de terceiros) | 30/11/2026 |
 | Licença MIT | 30/11/2026 |
 | Repositório público desde já, como projeto em construção, depois da varredura da A1 | 03/12/2026 |
@@ -122,7 +126,6 @@ Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
 
 ## A determinar
 
-- **Endereço da vitrine (V5).** Hoje `site.url` aponta para `vitrine-loja.vercel.app`, a confirmar no deploy.
 
 ## Riscos
 

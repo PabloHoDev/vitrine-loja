@@ -1,4 +1,4 @@
-// Monograma do Ateliê Lume (marca fictícia): um "L" dentro do círculo, com a estrela de luz.
+// Monograma da Luzir (marca fictícia): um "L" dentro do círculo, com a estrela de luz.
 // Vetorial e inline: herda a cor do texto (currentColor) e não depende de arquivo de imagem.
 export function Monograma({ className, titulo }: { className?: string; titulo?: string }) {
   return (

@@ -13,7 +13,7 @@ Mostruário online para a loja que vende pelo WhatsApp e pelo Instagram. A clien
 carrinho e envia o pedido pronto numa mensagem. A loja recebe o pedido com um link que **confere os valores pelo
 catálogo**, mesmo que a mensagem tenha sido editada.
 
-Esta é a versão genérica, com a marca fictícia **Ateliê Lume** e produtos inventados, de um site feito para uma
+Esta é a versão genérica, com a marca fictícia **Luzir Semijoias** e produtos inventados, de um site feito para uma
 loja real de semijoias. É a parte pública do sistema: a gestão da loja (vendas, estoque, caixa) está em
 [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio).
 

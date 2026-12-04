@@ -40,5 +40,5 @@ A CI roda o mesmo, mais a auditoria de dependências e o Gitleaks.
 
 ## Dados
 
-Tudo aqui é fictício (marca Ateliê Lume). **Nunca** versione dado real de loja, cliente ou contato, nem segredos:
+Tudo aqui é fictício (marca Luzir Semijoias). **Nunca** versione dado real de loja, cliente ou contato, nem segredos:
 `.env*` fica fora do Git.

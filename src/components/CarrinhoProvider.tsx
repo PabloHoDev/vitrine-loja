@@ -9,7 +9,7 @@ import { adicionar, alterar, contar, lerSalvo, mensagemCarrinho, resolver, total
 import { moeda, parcelado } from "@/lib/moeda";
 import { linkWhatsapp } from "@/lib/whatsapp";
 
-const CHAVE = "lume-carrinho-v1";
+const CHAVE = "luzir-carrinho-v1";
 
 type Carrinho = {
   quantidade: number;

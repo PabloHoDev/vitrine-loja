@@ -1,7 +1,7 @@
 # CLAUDE.md: vitrine-loja
 
 Vitrine online com carrinho e pedido pelo WhatsApp, em Next.js exportado como site estático. Demonstração de
-portfólio com a marca fictícia **Ateliê Lume**: nome, contatos, peças, preços e imagens são inventados.
+portfólio com a marca fictícia **Luzir Semijoias**: nome, contatos, peças, preços e imagens são inventados.
 
 Onde estamos, etapas e decisões: `docs/ROADMAP.md`. **Leia antes de começar.**
 

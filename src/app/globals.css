@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Paleta do Ateliê Lume (marca fictícia): azul-noite, latão e papel.
+/* Paleta da Luzir (marca fictícia): azul-noite, latão e papel.
    Contraste conferido (WCAG AA): `tinta` e `destaque-texto` servem para texto;
    `destaque` e `linha` são só decorativos (filetes, bordas, ícones). Não usar cores fora daqui. */
 @theme {
