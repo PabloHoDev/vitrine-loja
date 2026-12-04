@@ -34,7 +34,9 @@ export default async function PaginaCategoria({ params }: Props) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <nav aria-label="Caminho" className="text-xs tracking-wider">
-        <Link prefetch={false} href="/" className="hover:text-destaque-texto">Início</Link>
+        <Link prefetch={false} href="/" className="hover:text-destaque-texto">
+          Início
+        </Link>
         <span aria-hidden="true"> / </span>
         <span>{atual.nome}</span>
       </nav>

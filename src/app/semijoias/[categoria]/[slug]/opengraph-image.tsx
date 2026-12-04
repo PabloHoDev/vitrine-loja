@@ -26,26 +26,30 @@ export default async function Imagem({ params }: Props) {
   const ilustracao = await imagemPublica(peca.fotos[1] ?? peca.fotos[0]);
 
   return new ImageResponse(
-    (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: COR.fundo }}>
-        <img src={ilustracao} width={630} height={630} alt="" />
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 570, padding: "56px 52px" }}>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontFamily: "Manrope", fontSize: 20, letterSpacing: 6, textTransform: "uppercase", color: COR.destaqueTexto }}>{cat?.nome ?? site.descritor}</span>
-            <span style={{ fontFamily: "Fraunces", fontWeight: 500, fontSize: 54, lineHeight: 1.12, marginTop: 18, color: COR.tinta }}>{peca.nome}</span>
-            <span style={{ fontFamily: "Manrope", fontSize: 18, marginTop: 12, color: COR.tinta }}>Ref. {peca.ref}</span>
-          </div>
-          {site.mostrarPrecos && (
-            <div style={{ display: "flex", flexDirection: "column", borderTop: `2px solid ${COR.linha}`, paddingTop: 22 }}>
-              <span style={{ fontFamily: "Fraunces", fontWeight: 500, fontSize: 46, color: COR.tinta }}>{moeda.format(peca.preco)}</span>
-              <span style={{ fontFamily: "Manrope", fontSize: 20, color: COR.tinta }}>{parcelado(peca.preco)}</span>
-              <span style={{ fontFamily: "Manrope", fontSize: 24, marginTop: 6, color: COR.destaqueTexto }}>ou {moeda.format(peca.precoPix)} no Pix</span>
-            </div>
-          )}
-          <Assinatura nome={site.nome} />
+    <div style={{ display: "flex", width: "100%", height: "100%", background: COR.fundo }}>
+      <img src={ilustracao} width={630} height={630} alt="" />
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 570, padding: "56px 52px" }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <span style={{ fontFamily: "Manrope", fontSize: 20, letterSpacing: 6, textTransform: "uppercase", color: COR.destaqueTexto }}>
+            {cat?.nome ?? site.descritor}
+          </span>
+          <span style={{ fontFamily: "Fraunces", fontWeight: 500, fontSize: 54, lineHeight: 1.12, marginTop: 18, color: COR.tinta }}>
+            {peca.nome}
+          </span>
+          <span style={{ fontFamily: "Manrope", fontSize: 18, marginTop: 12, color: COR.tinta }}>Ref. {peca.ref}</span>
         </div>
+        {site.mostrarPrecos && (
+          <div style={{ display: "flex", flexDirection: "column", borderTop: `2px solid ${COR.linha}`, paddingTop: 22 }}>
+            <span style={{ fontFamily: "Fraunces", fontWeight: 500, fontSize: 46, color: COR.tinta }}>{moeda.format(peca.preco)}</span>
+            <span style={{ fontFamily: "Manrope", fontSize: 20, color: COR.tinta }}>{parcelado(peca.preco)}</span>
+            <span style={{ fontFamily: "Manrope", fontSize: 24, marginTop: 6, color: COR.destaqueTexto }}>
+              ou {moeda.format(peca.precoPix)} no Pix
+            </span>
+          </div>
+        )}
+        <Assinatura nome={site.nome} />
       </div>
-    ),
+    </div>,
     { ...size, fonts: await fontes() },
   );
 }

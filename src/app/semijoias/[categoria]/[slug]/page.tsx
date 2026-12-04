@@ -46,16 +46,22 @@ export default async function PaginaPeca({ params }: Props) {
       {/* Dados estruturados (schema.org Product). Conteúdo escapado em serializarJsonLd: ver src/lib/dados-estruturados.ts. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializarJsonLd(jsonLdPeca(peca)) }} />
       <nav aria-label="Caminho" className="text-xs tracking-wider">
-        <Link prefetch={false} href="/" className="hover:text-destaque-texto">Início</Link>
+        <Link prefetch={false} href="/" className="hover:text-destaque-texto">
+          Início
+        </Link>
         <span aria-hidden="true"> / </span>
-        <Link prefetch={false} href={linkCategoria(cat)} className="hover:text-destaque-texto">{cat.nome}</Link>
+        <Link prefetch={false} href={linkCategoria(cat)} className="hover:text-destaque-texto">
+          {cat.nome}
+        </Link>
       </nav>
 
       <article className="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
         <GaleriaPeca fotos={peca.fotos} nome={peca.nome} />
 
         <div className="md:py-4">
-          <p className="text-xs font-medium tracking-[0.3em] text-destaque-texto uppercase">{peca.categoria === "prata" ? cat.nome : site.descritor}</p>
+          <p className="text-xs font-medium tracking-[0.3em] text-destaque-texto uppercase">
+            {peca.categoria === "prata" ? cat.nome : site.descritor}
+          </p>
           <h1 className="mt-3 font-serif text-4xl leading-tight font-medium">{peca.nome}</h1>
           <p className="mt-2 text-xs tracking-wider">Ref. {peca.ref}</p>
           {site.mostrarPrecos && (
@@ -80,8 +86,8 @@ export default async function PaginaPeca({ params }: Props) {
           </a>
           <p className="mt-4 text-sm font-light">
             {pedeTamanho(peca) && "Combine o seu tamanho na conversa. "}
-            {peca.categoria === "prata" && `${site.prazoPrata} `}
-            A {site.responsavel} confirma a disponibilidade, o prazo e a entrega pelo WhatsApp. {site.entrega}
+            {peca.categoria === "prata" && `${site.prazoPrata} `}A {site.responsavel} confirma a disponibilidade, o prazo e a entrega pelo
+            WhatsApp. {site.entrega}
           </p>
           <Link prefetch={false} href="/dicas" className="mt-3 inline-block text-sm underline underline-offset-4 hover:text-destaque-texto">
             Veja como cuidar da sua peça

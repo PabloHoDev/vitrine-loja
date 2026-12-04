@@ -2,8 +2,22 @@ import { describe, expect, it } from "vitest";
 import type { Produto } from "@/data/produtos";
 import { buscarPecas } from "./busca";
 
-const peca = (ref: string, nome: string, categoria: Produto["categoria"]): Produto => ({ ref, slug: ref, nome, categoria, preco: 100, precoPix: 90, disponivel: true, fotos: [] });
-const pecas = [peca("LU-001", "Anel coração liso", "aneis"), peca("LU-002", "Brinco coração vazado", "brincos"), peca("LU-003", "Colar riviera", "colares"), peca("LU-004", "Anel liso, prata 925", "prata")];
+const peca = (ref: string, nome: string, categoria: Produto["categoria"]): Produto => ({
+  ref,
+  slug: ref,
+  nome,
+  categoria,
+  preco: 100,
+  precoPix: 90,
+  disponivel: true,
+  fotos: [],
+});
+const pecas = [
+  peca("LU-001", "Anel coração liso", "aneis"),
+  peca("LU-002", "Brinco coração vazado", "brincos"),
+  peca("LU-003", "Colar riviera", "colares"),
+  peca("LU-004", "Anel liso, prata 925", "prata"),
+];
 const refs = (texto: string) => buscarPecas(texto, pecas).map((p) => p.ref);
 
 describe("busca de peças", () => {

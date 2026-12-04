@@ -28,8 +28,21 @@ export function BuscaPecas({ className }: { className?: string }) {
 
   return (
     <>
-      <button type="button" onClick={() => painel.current?.showModal()} aria-label="Buscar peça pelo nome" className={`group p-2 hover:text-destaque-texto ${className ?? ""}`}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" className="size-6 transition-transform duration-300 ease-suave group-hover:scale-110">
+      <button
+        type="button"
+        onClick={() => painel.current?.showModal()}
+        aria-label="Buscar peça pelo nome"
+        className={`group p-2 hover:text-destaque-texto ${className ?? ""}`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          aria-hidden="true"
+          className="size-6 transition-transform duration-300 ease-suave group-hover:scale-110"
+        >
           <circle cx="11" cy="11" r="6.5" />
           <path d="m16 16 4.5 4.5" />
         </svg>
@@ -84,7 +97,12 @@ export function BuscaPecas({ className }: { className?: string }) {
           {buscou && resultado.length === 0 ? (
             <div className="px-5 py-8 text-center">
               <p className="font-light">Não encontramos essa peça no mostruário.</p>
-              <a href={linkWhatsapp(mensagemGeral())} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm underline underline-offset-4 hover:text-destaque-texto">
+              <a
+                href={linkWhatsapp(mensagemGeral())}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block text-sm underline underline-offset-4 hover:text-destaque-texto"
+              >
                 Pergunte para a {site.responsavel} no WhatsApp
               </a>
             </div>

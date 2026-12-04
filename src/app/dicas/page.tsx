@@ -25,10 +25,20 @@ export default function PaginaDicas() {
           const peca = produtosDisponiveis.find((p) => p.ref === dica.peca);
           if (!peca) return null;
           return (
-            <li key={dica.slug} id={dica.slug} className="revelar scroll-mt-28 grid items-center gap-6 border-b border-linha/40 py-10 first:pt-0 last:border-b-0 md:grid-cols-2 md:gap-12">
+            <li
+              key={dica.slug}
+              id={dica.slug}
+              className="revelar scroll-mt-28 grid items-center gap-6 border-b border-linha/40 py-10 first:pt-0 last:border-b-0 md:grid-cols-2 md:gap-12"
+            >
               <Link prefetch={false} href={linkPeca(peca)} className={`group block ${i % 2 === 1 ? "md:order-2" : ""}`}>
                 <span className="relative block aspect-square overflow-hidden bg-superficie">
-                  <Image src={peca.fotos[0]} alt={peca.nome} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-1000 ease-suave group-hover:scale-105" />
+                  <Image
+                    src={peca.fotos[0]}
+                    alt={peca.nome}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition duration-1000 ease-suave group-hover:scale-105"
+                  />
                 </span>
                 <span className="mt-2 block text-xs underline-offset-4 group-hover:underline">Na foto: {peca.nome}</span>
               </Link>
@@ -38,7 +48,9 @@ export default function PaginaDicas() {
                 <p className="mt-3 text-lg font-light">{dica.resumo}</p>
                 <ul className="mt-5 flex flex-col gap-2">
                   {dica.passos.map((passo) => (
-                    <li key={passo} className="border-l-2 border-destaque pl-3">{passo}</li>
+                    <li key={passo} className="border-l-2 border-destaque pl-3">
+                      {passo}
+                    </li>
                   ))}
                 </ul>
               </div>

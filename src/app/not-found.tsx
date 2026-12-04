@@ -9,7 +9,11 @@ export default function NaoEncontrada() {
       <Monograma className="mx-auto size-24" />
       <h1 className="mt-6 font-serif text-4xl font-medium sm:text-5xl">Esta página não está aqui</h1>
       <p className="mt-4 font-light">A peça pode ter saído do mostruário ou o endereço mudou.</p>
-      <Link prefetch={false} href="/" className="mt-8 inline-block rounded-sm bg-tinta px-8 py-3.5 text-sm tracking-wider text-fundo uppercase transition hover:bg-tinta-forte">
+      <Link
+        prefetch={false}
+        href="/"
+        className="mt-8 inline-block rounded-sm bg-tinta px-8 py-3.5 text-sm tracking-wider text-fundo uppercase transition hover:bg-tinta-forte"
+      >
         Voltar ao início
       </Link>
     </section>

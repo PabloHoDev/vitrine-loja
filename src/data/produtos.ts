@@ -17,6 +17,8 @@ function ilustracoes(ref: string, vistas = 2): string[] {
   return Array.from({ length: vistas }, (_, i) => `/pecas/${ref.toLowerCase()}-${i + 1}.svg`);
 }
 
+// Uma peça por linha, como uma tabela: o Prettier não quebra esta lista.
+// prettier-ignore
 export const produtos: Produto[] = [
   { ref: "LU-001", slug: "brinco-gota-lisa", nome: "Brinco gota lisa", categoria: "brincos", preco: 129.9, precoPix: 118.9, disponivel: true, fotos: ilustracoes("LU-001") },
   { ref: "LU-002", slug: "brinco-ponto-de-luz-4-mm", nome: "Brinco ponto de luz 4 mm", categoria: "brincos", preco: 99.9, precoPix: 90.9, disponivel: true, fotos: ilustracoes("LU-002") },

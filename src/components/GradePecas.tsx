@@ -23,7 +23,11 @@ export function GradePecas({ pecas }: { pecas: Produto[] }) {
         {site.mostrarPrecos && (
           <label className="flex items-center gap-2">
             Ordenar
-            <select value={ordem} onChange={(e) => setOrdem(e.target.value as Ordem)} className="rounded-sm border border-linha bg-fundo px-2 py-1.5">
+            <select
+              value={ordem}
+              onChange={(e) => setOrdem(e.target.value as Ordem)}
+              className="rounded-sm border border-linha bg-fundo px-2 py-1.5"
+            >
               <option value="destaque">Destaques</option>
               <option value="menor">Menor preço</option>
               <option value="maior">Maior preço</option>

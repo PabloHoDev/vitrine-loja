@@ -32,6 +32,9 @@ jobs:
       - name: Auditoria de dependências (alta ou crítica bloqueia)
         run: npm audit --omit=dev --audit-level=high
 
+      - name: Formatação (Prettier)
+        run: npm run formatar:checar
+
       - name: Typecheck
         run: npm run typecheck
 
@@ -93,7 +96,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: read   # a action lista os commits do PR pela API
+      pull-requests: read # a action lista os commits do PR pela API
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0

@@ -27,7 +27,11 @@ export const dicas: Dica[] = [
     slug: "seca-e-separada",
     titulo: "Guarde seca e separada",
     resumo: "Peças guardadas juntas se riscam, e a umidade acelera o desgaste.",
-    passos: ["Passe um pano macio e seco depois de usar.", "Guarde cada peça em um saquinho ou caixinha.", "Deixe longe de banheiro e de lugares úmidos."],
+    passos: [
+      "Passe um pano macio e seco depois de usar.",
+      "Guarde cada peça em um saquinho ou caixinha.",
+      "Deixe longe de banheiro e de lugares úmidos.",
+    ],
     peca: "LU-004",
   },
 ];

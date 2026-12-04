@@ -19,9 +19,7 @@ export function linkConferencia(linhas: LinhaCarrinho[]): string {
   return `${site.url}/conferir/#${codigoConferencia(linhas)}`;
 }
 
-export type Conferencia =
-  | { valida: true; linhas: LinhaCarrinho[]; indisponiveis: Produto[] }
-  | { valida: false };
+export type Conferencia = { valida: true; linhas: LinhaCarrinho[]; indisponiveis: Produto[] } | { valida: false };
 
 // produtos: o catálogo inteiro; disponiveis: o que o site mostra hoje.
 export function lerConferencia(hash: string, produtos: Produto[], disponiveis: Produto[]): Conferencia {

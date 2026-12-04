@@ -58,8 +58,13 @@ createServer(async (req, res) => {
   const encontrado = arquivo ?? join(RAIZ, "404.html");
   const conteudo = tipo(encontrado);
   // Comprime texto (HTML, JS, CSS, SVG, JSON, XML) quando o navegador aceita, como as hospedagens fazem.
-  const comprimir = /gzip/.test(String(req.headers["accept-encoding"] ?? "")) && /^(text\/|application\/(json|xml|manifest)|image\/svg)/.test(conteudo);
-  res.writeHead(arquivo ? 200 : 404, { "Content-Type": conteudo, Vary: "Accept-Encoding", ...(comprimir ? { "Content-Encoding": "gzip" } : {}) });
+  const comprimir =
+    /gzip/.test(String(req.headers["accept-encoding"] ?? "")) && /^(text\/|application\/(json|xml|manifest)|image\/svg)/.test(conteudo);
+  res.writeHead(arquivo ? 200 : 404, {
+    "Content-Type": conteudo,
+    Vary: "Accept-Encoding",
+    ...(comprimir ? { "Content-Encoding": "gzip" } : {}),
+  });
   const leitura = createReadStream(encontrado);
   if (comprimir) leitura.pipe(createGzip()).pipe(res);
   else leitura.pipe(res);
