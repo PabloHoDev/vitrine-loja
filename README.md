@@ -18,7 +18,7 @@ loja real de semijoias. É a parte pública do sistema: a gestão da loja (venda
 [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio).
 
 **No ar:** [vitrine-loja-crowstack.vercel.app](https://vitrine-loja-crowstack.vercel.app) (loja fictícia: os pedidos
-não chegam a ninguém).
+não chegam a ninguém). Versão atual: [v0.5.0](https://github.com/PabloHoDev/vitrine-loja/releases/tag/v0.5.0).
 
 > 🚧 **Em construção.** O site, o carrinho, o pedido pelo WhatsApp, a conferência, as imagens de compartilhamento e o
 > SEO técnico já funcionam e estão publicados, com testes de unidade, de ponta a ponta e de acessibilidade na CI, e
@@ -79,24 +79,26 @@ Cabeçalhos definidos em `vercel.json`:
 No código:
 - Dados guardados no navegador (carrinho) e o link de conferência são validados antes de usar.
 - Texto que entra num SVG gerado é escapado (`escaparXml`), e os dados estruturados escapam `<` (`serializarJsonLd`).
-- CI com auditoria de dependências e Gitleaks. Falhas se relatam em particular (ver [`SECURITY.md`](SECURITY.md)).
+- CI com auditoria de dependências e Gitleaks; Dependabot abre PRs semanais com atualizações de pacotes e de actions
+  (fixadas por SHA). Falhas se relatam em particular (ver [`SECURITY.md`](SECURITY.md)).
 
 ## Stack
 
 | Camada | Tecnologia |
 |---|---|
 | Framework | Next.js 16 (App Router, exportação estática), React 19 |
-| Linguagem | TypeScript |
+| Linguagem | TypeScript (strict) |
 | Estilo | Tailwind CSS 4, tokens da marca em `src/app/globals.css` |
 | Testes | Vitest (regras), Playwright (ponta a ponta, celular e computador), axe-core (WCAG 2.1 AA) |
-| Qualidade | GitHub Actions: auditoria de dependências, typecheck, testes, build, ponta a ponta, acessibilidade, Gitleaks |
+| Qualidade | GitHub Actions: auditoria de dependências, formatação (Prettier), typecheck, testes, build, ponta a ponta, acessibilidade, Gitleaks; Dependabot |
 | Hospedagem | Vercel (funciona em qualquer hospedagem estática) |
 
 ## Publicação
 
-Hospedado na Vercel; cada merge na `main` publica o site. Depois de cada deploy de produção, o workflow **Produção**
-roda os testes de ponta a ponta, de acessibilidade e de cabeçalhos de segurança contra o site no ar. Passo a passo,
-conferência e rollback: [`docs/deploy.md`](docs/deploy.md).
+Hospedado na Vercel; cada merge na `main` publica o site. O workflow **Produção** roda os testes de ponta a ponta,
+de acessibilidade e de cabeçalhos de segurança contra o site no ar. Hoje ele é disparado à mão: o aviso automático
+da Vercel depois do deploy ainda não chega (ver o [roadmap](docs/ROADMAP.md)). Passo a passo, conferência e
+rollback: [`docs/deploy.md`](docs/deploy.md).
 
 ## Rodar na sua máquina
 
@@ -105,7 +107,8 @@ Pré-requisito: Node 24.
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run verificar    # typecheck + testes de unidade + build (gera a pasta out/)
+npm run verificar    # formatação + typecheck + testes de unidade + build (gera a pasta out/)
+npm run formatar     # formata o código com o Prettier
 npx playwright install chromium   # só na primeira vez
 npm run e2e          # ponta a ponta e acessibilidade, contra o out/
 ```
@@ -133,15 +136,16 @@ src/
   data/             departamentos, categorias e produtos
   lib/              regras puras com testes: carrinho, moeda, busca, WhatsApp, Instagram, conferência, JSON-LD
   og/               arte das imagens de compartilhamento e fontes (licença OFL)
-scripts/            gerador das ilustrações das peças
+scripts/            gerador das ilustrações das peças e servidor local do out/ (testes)
 public/pecas/       ilustrações SVG geradas
 e2e/                testes de ponta a ponta e de acessibilidade
-docs/               roadmap e ADRs
+docs/               roadmap, ADRs e runbook de deploy
 ```
 
 ## Como foi feito
 
-Desenvolvido em etapas, com Pull Request e CI (typecheck, testes e build) antes de cada merge; o fluxo está em
+Desenvolvido em etapas, cada uma com issue, Pull Request e CI verde (formatação, typecheck, testes, build, ponta a
+ponta, acessibilidade e segredos) antes do merge, e marcos publicados como [releases](https://github.com/PabloHoDev/vitrine-loja/releases); o fluxo está em
 [`CONTRIBUTING.md`](CONTRIBUTING.md) e falhas de segurança se relatam como em [`SECURITY.md`](SECURITY.md). O projeto teve
 apoio de IA (Claude Code); as regras do repositório estão no `CLAUDE.md`.
 

@@ -10,7 +10,8 @@ Responda sempre em português do Brasil.
 ## Comandos
 
 - `npm run dev`: servidor local em http://localhost:3000
-- `npm run verificar`: typecheck + testes + build. **Rodar antes de dar uma etapa por pronta.**
+- `npm run verificar`: formatação + typecheck + testes + build. **Rodar antes de dar uma etapa por pronta.**
+- `npm run formatar`: formata o código com o Prettier (a CI confere com `npm run formatar:checar`)
 - `npm run e2e`: testes de ponta a ponta e de acessibilidade (Playwright e axe) contra o `out/` (rodar depois do build).
   Na primeira vez: `npx playwright install chromium`.
 - `npm run servir`: serve o `out/` em http://localhost:4321, como a hospedagem (gzip, 404, tipos)
