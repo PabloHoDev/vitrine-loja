@@ -36,6 +36,15 @@
       ]
     },
     {
+      "source": "/apple-icon/",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        }
+      ]
+    },
+    {
       "source": "/opengraph-image",
       "headers": [
         {
@@ -45,7 +54,25 @@
       ]
     },
     {
+      "source": "/opengraph-image/",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        }
+      ]
+    },
+    {
       "source": "/semijoias/:categoria/:slug/opengraph-image",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        }
+      ]
+    },
+    {
+      "source": "/semijoias/:categoria/:slug/opengraph-image/",
       "headers": [
         {
           "key": "Content-Type",

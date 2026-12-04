@@ -16,7 +16,10 @@ Usar o `ImageResponse` do próprio Next (`next/og`) nos arquivos `opengraph-imag
 ilustração, o nome, os preços e o aviso de loja fictícia. A arte comum fica em `src/og/`.
 
 - As fontes ficam versionadas em `src/og/fontes/` como TTF, com as licenças OFL: o `ImageResponse` não lê woff2.
-- O export estático grava essas imagens sem extensão. O `vercel.json` declara `Content-Type: image/png` para elas.
+- O export estático grava essas imagens sem extensão. O `vercel.json` declara `Content-Type: image/png` para elas,
+  com e sem barra no final: por causa do `trailingSlash` do Next, a Vercel redireciona `/opengraph-image` para
+  `/opengraph-image/` (308), e sem a regra na forma com barra a imagem saía como `application/octet-stream`
+  (achado no primeiro deploy, pelos testes de `e2e/producao.spec.ts`).
 
 ## Alternativas consideradas
 

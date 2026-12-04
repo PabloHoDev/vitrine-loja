@@ -114,9 +114,21 @@ Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
       geradas como PNG e 404; rodam com `URL_TESTE`
 - [x] Workflow **Produção**: depois de cada deploy de produção (ou à mão), roda ponta a ponta, acessibilidade e
       cabeçalhos contra o site no ar
-- [ ] Criar o projeto `vitrine-loja-crowstack` na Vercel e fazer o primeiro deploy (dono da conta)
-- [ ] Workflow Produção verde no primeiro deploy
-- [ ] Prévia do link no WhatsApp e Lighthouse no endereço real (inclusive o LCP)
+- [x] Projeto `vitrine-loja-crowstack` criado na Vercel e primeiro deploy no ar (04/12/2026)
+- [x] Cabeçalhos de segurança conferidos no ar: CSP, HSTS com `preload`, X-Frame-Options, nosniff,
+      Referrer-Policy e Permissions-Policy
+- [x] Suíte completa contra o site no ar: achou as imagens geradas saindo como `application/octet-stream` depois
+      do redirecionamento para a forma com barra; corrigido no `vercel.json` (ADR 0005)
+- [ ] Suíte completa verde no ar depois da correção, e workflow Produção verde num deploy
+- [ ] Prévia do link no WhatsApp
+
+Lighthouse no site no ar (celular, 4G simulado, 04/12/2026; peça é a mediana de quatro rodadas):
+
+| Página | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Início | 95 | 100 | 100 | 69* | 2,5 s | 0 |
+| Categoria | 96 | 100 | 100 | 69* | 2,5 s | 0 |
+| Peça | 96 | 100 | 100 | 69* | 2,5 s | 0 |
 
 ## Determinado
 
@@ -141,8 +153,8 @@ Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
 
 ## Riscos
 
-- **LCP de ~3 s no celular (meta "bom": 2,5 s).** Medido localmente com 4G simulado. Medir de novo no site no ar
-  (V5, com CDN e brotli) antes de otimizar; se continuar acima, investigar a troca de fonte no primeiro texto.
+- **LCP no limite do "bom" (2,5 s no site no ar).** O local media ~3 s; com CDN e brotli caiu para 2,5 s, sem
+  mudança de código. Se uma mudança futura passar disso, investigar primeiro a troca de fonte no primeiro texto.
 
 - **Contato fictício.** O WhatsApp `(11) 90000-0000` não pertence a ninguém; a faixa de demonstração avisa.
   O Instagram inventado foi retirado na V3 (ADR 0006).
