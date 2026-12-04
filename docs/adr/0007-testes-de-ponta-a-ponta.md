@@ -19,7 +19,8 @@ a cada mudança, e não só numa revisão manual.
 - Um servidor estático mínimo próprio (`scripts/servir.mts`, só com `node:http` e `node:zlib`) serve o `out/` como
   a hospedagem: `index.html` por pasta, página 404, PNG nas imagens sem extensão e gzip.
 - Os testes leem a configuração e o catálogo do próprio código (`e2e/apoio.ts`): mudar um preço não quebra teste.
-- Um job da CI roda tudo a cada PR e guarda o relatório quando algo falha.
+- Um job da CI roda tudo a cada PR, dentro da **imagem oficial do Playwright** (fixada por digest), e guarda o
+  relatório quando algo falha. A imagem já traz o navegador e as dependências do sistema.
 
 ## Alternativas consideradas
 
@@ -31,7 +32,11 @@ a cada mudança, e não só numa revisão manual.
 ## Consequências
 
 - Duas dependências de desenvolvimento novas, que não vão para o site publicado.
-- A CI fica cerca de 1 minuto mais lenta (instalação do Chromium e build).
+- O job de ponta a ponta leva cerca de 1 minuto. Na primeira versão ele instalava as dependências do sistema
+  pelo `apt` do runner, e um espelho lento levou 13 minutos (perto do limite de 15). A imagem oficial elimina
+  esse passo.
+- `@playwright/test` fica fixado na versão exata, igual à da imagem. Atualizar um exige atualizar o outro no mesmo
+  PR; a CI confere e falha com mensagem clara se divergirem.
 - Na primeira rodada, a varredura pegou dois defeitos de acessibilidade: um link cujo nome acessível não continha
   o texto visível (WCAG 2.5.3) e títulos pulando de `h1` para `h3`.
 - Lighthouse fica como medição pontual (sem dependência). Medir sempre com compressão: sem ela, o JavaScript
