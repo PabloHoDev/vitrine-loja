@@ -4,9 +4,9 @@ Atualizado em 03/12/2026.
 
 ## Onde estamos
 
-V1 a V4 concluídas. Ajuste **A2 · Marca e endereço** em revisão (PR aberto): a marca fictícia passa a ser
-**Luzir Semijoias** e o endereço oficial `vitrine-loja-crowstack.vercel.app`. Próximo passo: V5 · Deploy na Vercel,
-que é ação em produção e precisa de autorização.
+V1 a V4 e o ajuste A2 concluídos (marca **Luzir Semijoias**, endereço `vitrine-loja-crowstack.vercel.app`).
+Etapa **V5 · Deploy** em andamento: preparação em revisão (PR aberto); falta criar o projeto na Vercel, que é ação em
+produção feita pelo dono da conta (passo a passo em [`deploy.md`](deploy.md)).
 
 ## Etapas
 
@@ -20,8 +20,8 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 | V2 | Identidade visual: refinar ilustrações e monograma, ícones (Apple, manifest), imagem de compartilhamento | ✅ |
 | V3 | Conteúdo, SEO e documentação: aviso de loja fictícia, Instagram opcional, canônicos, `robots`/`sitemap`, JSON-LD e ADRs | ✅ |
 | V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | ✅ |
-| A2 | Marca e endereço: "Ateliê Lume" (nome já em uso) vira **Luzir Semijoias**; endereço oficial `vitrine-loja-crowstack.vercel.app` | 🔄 em revisão |
-| V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | ⏳ |
+| A2 | Marca e endereço: "Ateliê Lume" (nome já em uso) vira **Luzir Semijoias**; endereço oficial `vitrine-loja-crowstack.vercel.app` | ✅ |
+| V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | 🔄 em andamento |
 | V6 | README final com prints e nova varredura antes da v1.0.0 | ⏳ |
 | V7 | Integração com a gestão: o catálogo vem da API pública da [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio) no build | ⏳ |
 
@@ -107,6 +107,17 @@ Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
 
 \* SEO 69 só pelo `noindex` proposital da demonstração (ADR 0006).
 
+### V5 · Deploy
+
+- [x] Runbook [`docs/deploy.md`](deploy.md): primeiro deploy, conferência, rollback, troca de domínio e falhas
+- [x] Testes de hospedagem (`e2e/producao.spec.ts`): cabeçalhos de segurança e HSTS em todas as páginas, imagens
+      geradas como PNG e 404; rodam com `URL_TESTE`
+- [x] Workflow **Produção**: depois de cada deploy de produção (ou à mão), roda ponta a ponta, acessibilidade e
+      cabeçalhos contra o site no ar
+- [ ] Criar o projeto `vitrine-loja-crowstack` na Vercel e fazer o primeiro deploy (dono da conta)
+- [ ] Workflow Produção verde no primeiro deploy
+- [ ] Prévia do link no WhatsApp e Lighthouse no endereço real (inclusive o LCP)
+
 ## Determinado
 
 | Decisão | Data |
@@ -121,6 +132,7 @@ Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
 | Imagens de compartilhamento geradas no build, sem biblioteca nova (`next/og`); fontes versionadas com licença OFL | 03/12/2026 |
 | Demonstração não indexada, com faixa de aviso e sem perfil social (ADR 0006) | 03/12/2026 |
 | Decisões de arquitetura registradas como ADR em `docs/adr/` | 03/12/2026 |
+| Site no ar conferido automaticamente depois de cada deploy de produção (workflow Produção) | 04/12/2026 |
 | Testes de ponta a ponta com Playwright e axe-core, só como dependências de desenvolvimento (ADR 0007) | 03/12/2026 |
 | `next` atualizado para 16.4.6 (avisos de segurança até a 16.4.4) | 30/11/2026 |
 

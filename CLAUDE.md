@@ -14,6 +14,8 @@ Responda sempre em português do Brasil.
 - `npm run e2e`: testes de ponta a ponta e de acessibilidade (Playwright e axe) contra o `out/` (rodar depois do build).
   Na primeira vez: `npx playwright install chromium`.
 - `npm run servir`: serve o `out/` em http://localhost:4321, como a hospedagem (gzip, 404, tipos)
+- `URL_TESTE=<endereço> npm run e2e`: roda os testes contra o site no ar, incluindo cabeçalhos de segurança.
+  Deploy, rollback e conferência: `docs/deploy.md`.
 - `npm run ilustracoes`: regera as imagens das peças em `public/pecas/` a partir do catálogo
 - `npm run build`: gera o site estático em `out/`
 

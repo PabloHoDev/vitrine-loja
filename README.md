@@ -88,6 +88,12 @@ No código:
 | Qualidade | GitHub Actions: auditoria de dependências, typecheck, testes, build, ponta a ponta, acessibilidade, Gitleaks |
 | Hospedagem | Vercel (funciona em qualquer hospedagem estática) |
 
+## Publicação
+
+Hospedado na Vercel; cada merge na `main` publica o site. Depois de cada deploy de produção, o workflow **Produção**
+roda os testes de ponta a ponta, de acessibilidade e de cabeçalhos de segurança contra o site no ar. Passo a passo,
+conferência e rollback: [`docs/deploy.md`](docs/deploy.md).
+
 ## Rodar na sua máquina
 
 Pré-requisito: Node 24.
