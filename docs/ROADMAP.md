@@ -1,12 +1,16 @@
 # Roadmap: vitrine-loja
 
-Atualizado em 03/12/2026.
+Atualizado em 04/12/2026.
 
 ## Onde estamos
 
-V1 a V4 e o ajuste A2 concluídos (marca **Luzir Semijoias**, endereço `vitrine-loja-crowstack.vercel.app`).
-Etapa **V5 · Deploy** em andamento: preparação em revisão (PR aberto); falta criar o projeto na Vercel, que é ação em
-produção feita pelo dono da conta (passo a passo em [`deploy.md`](deploy.md)).
+V1 a V5 concluídas: o site está no ar em https://vitrine-loja-crowstack.vercel.app, com os cabeçalhos de segurança
+conferidos e a suíte completa verde contra o endereço oficial. Falta só ver o workflow Produção disparar sozinho
+depois de um deploy (à mão ele já roda).
+
+Em andamento, os ajustes da auditoria de 04/12/2026 (nenhum achado crítico, alto ou médio de segurança):
+documentação e versão (A3), Dependabot e e2e como check obrigatório (A4), lint e formatação na CI (A5).
+Próximas etapas: V6 (README com prints e v1.0.0) e V7 (integração com a gestão).
 
 ## Etapas
 
@@ -21,7 +25,10 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 | V3 | Conteúdo, SEO e documentação: aviso de loja fictícia, Instagram opcional, canônicos, `robots`/`sitemap`, JSON-LD e ADRs | ✅ |
 | V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | ✅ |
 | A2 | Marca e endereço: "Ateliê Lume" (nome já em uso) vira **Luzir Semijoias**; endereço oficial `vitrine-loja-crowstack.vercel.app` | ✅ |
-| V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | 🔄 em andamento |
+| V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | ✅ (falta o gatilho automático) |
+| A3 | Pós-auditoria: README e roadmap em dia com o site no ar, versão `0.5.0` e tag `v0.5.0` | 🔄 |
+| A4 | Pós-auditoria: Dependabot, e2e como check obrigatório, secret scanning e push protection | 🔄 |
+| A5 | Pós-auditoria: lint (ESLint) e formatação (Prettier) na CI | 🔄 |
 | V6 | README final com prints e nova varredura antes da v1.0.0 | ⏳ |
 | V7 | Integração com a gestão: o catálogo vem da API pública da [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio) no build | ⏳ |
 
