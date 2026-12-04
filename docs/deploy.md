@@ -10,7 +10,7 @@ A vitrine é um site estático (ADR [0001](adr/0001-site-estatico.md)) publicado
 | Pré-visualização | cada PR ganha um endereço próprio, protegido por login da Vercel |
 | Cabeçalhos de segurança | `vercel.json` (CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) |
 | Imagens geradas | `vercel.json` declara `image/png`, com e sem barra no final (a Vercel redireciona para a forma com barra) |
-| Conferência depois do deploy | workflow **Produção** (`.github/workflows/producao.yml`), disparado pelo evento `vercel.deployment.success` que a Vercel envia ao GitHub (só deploys de produção) |
+| Conferência depois do deploy | workflow **Produção** (`.github/workflows/producao.yml`). Deveria disparar pelo evento `vercel.deployment.success` da Vercel (só produção), mas o evento ainda não chega: por enquanto, dispare à mão |
 
 ## Primeiro deploy
 
@@ -19,12 +19,13 @@ A vitrine é um site estático (ADR [0001](adr/0001-site-estatico.md)) publicado
 3. **Framework Preset:** Next.js (detectado). Build e saída ficam no padrão: o `next build` com `output: "export"`
    gera o site estático.
 4. Em **Settings → Build and Deployment → Node.js Version**, escolha **24.x** (o projeto exige Node 24).
-5. **Deploy.** Ao terminar, a Vercel avisa o GitHub e o workflow **Produção** roda sozinho.
+5. **Deploy.** Ao terminar, rode o workflow **Produção** à mão (abaixo) para conferir o site no ar.
 
 ## Conferir o site no ar
 
-O workflow **Produção** roda depois de cada deploy de produção e pode ser disparado à mão
-(**Actions → Produção → Run workflow**). Ele roda contra o endereço oficial:
+O workflow **Produção** se dispara à mão em **Actions → Produção → Run workflow** (ou
+`gh workflow run producao.yml`). O disparo automático pelo aviso da Vercel está configurado, mas o evento ainda não
+chega ao GitHub (ver Riscos no [roadmap](ROADMAP.md)). Ele roda contra o endereço oficial:
 
 - os testes de ponta a ponta e de acessibilidade de sempre (`e2e/`);
 - os testes só de hospedagem (`e2e/producao.spec.ts`): cabeçalhos de segurança em todas as páginas, HSTS, imagens

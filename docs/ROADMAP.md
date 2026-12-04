@@ -4,12 +4,17 @@ Atualizado em 04/12/2026.
 
 ## Onde estamos
 
-V1 a V5 concluídas: o site está no ar em https://vitrine-loja-crowstack.vercel.app, com os cabeçalhos de segurança
-conferidos e a suíte completa verde contra o endereço oficial. Falta só ver o workflow Produção disparar sozinho
-depois de um deploy (à mão ele já roda).
+Versão **v0.5.0** publicada (V1 a V5): o site está no ar em https://vitrine-loja-crowstack.vercel.app, com os
+cabeçalhos de segurança conferidos e a suíte completa verde contra o endereço oficial.
 
-Em andamento, os ajustes da auditoria de 04/12/2026 (nenhum achado crítico, alto ou médio de segurança):
-documentação e versão (A3), Dependabot e e2e como check obrigatório (A4), lint e formatação na CI (A5).
+Ajustes da auditoria de 04/12/2026 (nenhum achado crítico, alto ou médio de segurança): documentação e versão (A3)
+concluídas; Dependabot (A4) e Prettier (A5) na `main`. Ficam pendentes:
+
+- ligar secret scanning, push protection e alertas do Dependabot, e exigir o job de ponta a ponta no merge (A4,
+  configuração do repositório feita pelo dono);
+- lint com ESLint, bloqueado pela versão do TypeScript (A5, ver Riscos);
+- o workflow Produção não dispara sozinho depois dos deploys; à mão ele roda e passa (V5, ver Riscos).
+
 Próximas etapas: V6 (README com prints e v1.0.0) e V7 (integração com a gestão).
 
 ## Etapas
@@ -25,10 +30,10 @@ Cada etapa é uma branch `etapa/…`, com PR, CI verde e merge feito pelo dono d
 | V3 | Conteúdo, SEO e documentação: aviso de loja fictícia, Instagram opcional, canônicos, `robots`/`sitemap`, JSON-LD e ADRs | ✅ |
 | V4 | Qualidade: testes de ponta a ponta (carrinho → WhatsApp → conferência), acessibilidade automatizada, Lighthouse | ✅ |
 | A2 | Marca e endereço: "Ateliê Lume" (nome já em uso) vira **Luzir Semijoias**; endereço oficial `vitrine-loja-crowstack.vercel.app` | ✅ |
-| V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | ✅ (falta o gatilho automático) |
-| A3 | Pós-auditoria: README e roadmap em dia com o site no ar, versão `0.5.0` e tag `v0.5.0` | 🔄 |
-| A4 | Pós-auditoria: Dependabot, e2e como check obrigatório, secret scanning e push protection | 🔄 |
-| A5 | Pós-auditoria: lint (ESLint) e formatação (Prettier) na CI | 🔄 |
+| V5 | Deploy na Vercel com os cabeçalhos de segurança ⚠️ ação em produção | ✅ (gatilho automático pendente) |
+| A3 | Pós-auditoria: README e roadmap em dia com o site no ar, versão `0.5.0` e tag `v0.5.0` | ✅ |
+| A4 | Pós-auditoria: Dependabot, e2e como check obrigatório, secret scanning e push protection | 🔄 Dependabot ✅; configuração do repositório pendente |
+| A5 | Pós-auditoria: lint (ESLint) e formatação (Prettier) na CI | 🔄 Prettier ✅; ESLint bloqueado |
 | V6 | README final com prints e nova varredura antes da v1.0.0 | ⏳ |
 | V7 | Integração com a gestão: o catálogo vem da API pública da [`gestao-comercio`](https://github.com/PabloHoDev/gestao-comercio) no build | ⏳ |
 
@@ -129,7 +134,8 @@ Lighthouse (celular, 4G simulado, servidor com gzip, 03/12/2026):
 - [x] Suíte completa verde no ar depois da correção: 46 de 46, celular (360 px) e computador, sem rolagem lateral
 - [x] Gatilho do workflow Produção trocado para `repository_dispatch` (`vercel.deployment.success`, só `production`):
       a Vercel não envia `deployment_status` para este projeto
-- [ ] Workflow Produção verde disparado por um deploy
+- [x] Workflow Produção verde disparado à mão contra o site no ar (04/12/2026)
+- [ ] Workflow Produção disparado sozinho por um deploy: nenhum dos deploys de 04/12/2026 o acionou (ver Riscos)
 - [x] Prévia do link no WhatsApp conferida no celular pelo dono do projeto (04/12/2026)
 
 Lighthouse no site no ar (celular, 4G simulado, 04/12/2026; peça é a mediana de quatro rodadas):
@@ -139,6 +145,29 @@ Lighthouse no site no ar (celular, 4G simulado, 04/12/2026; peça é a mediana d
 | Início | 95 | 100 | 100 | 69* | 2,5 s | 0 |
 | Categoria | 96 | 100 | 100 | 69* | 2,5 s | 0 |
 | Peça | 96 | 100 | 100 | 69* | 2,5 s | 0 |
+
+### A3 · Documentação e versão
+
+- [x] README com o link do site no ar, sem a frase "faltam o site no ar"
+- [x] "Onde estamos" coerente com a seção V5
+- [x] Versão `0.5.0` no `package.json` (a v1.0.0 fica para a V6)
+- [x] Tag e release [`v0.5.0`](https://github.com/PabloHoDev/vitrine-loja/releases/tag/v0.5.0) com release notes
+- [x] Documentação revisada depois da A4 e da A5: README, CONTRIBUTING, `CLAUDE.md`, `deploy.md` e template de PR
+
+### A4 · Dependabot e checks
+
+- [x] `.github/dependabot.yml`: npm e GitHub Actions, semanal (segunda-feira), agrupado; `@playwright/test` fora,
+      porque sobe junto com a imagem fixada nos workflows
+- [x] Primeiros PRs do Dependabot (#17 e #18) com CI verde e merge
+- [ ] Secret scanning, push protection, alertas e atualizações de segurança do Dependabot ligados (dono)
+- [ ] Job "Ponta a ponta e acessibilidade (Playwright)" como check obrigatório da `main` (dono)
+
+### A5 · Lint e formatação
+
+- [x] Prettier (`printWidth` 140) com `npm run formatar` e `npm run formatar:checar`; markdown e gerados de fora
+- [x] Checagem de formatação na CI, antes do typecheck, e dentro do `npm run verificar`
+- [x] Catálogo mantido com uma peça por linha (`prettier-ignore`)
+- [ ] ESLint: o `eslint-config-next` 16.5 exige TypeScript abaixo de 6.1, e o projeto usa o 7 (ver A determinar)
 
 ## Determinado
 
@@ -154,11 +183,18 @@ Lighthouse no site no ar (celular, 4G simulado, 04/12/2026; peça é a mediana d
 | Imagens de compartilhamento geradas no build, sem biblioteca nova (`next/og`); fontes versionadas com licença OFL | 03/12/2026 |
 | Demonstração não indexada, com faixa de aviso e sem perfil social (ADR 0006) | 03/12/2026 |
 | Decisões de arquitetura registradas como ADR em `docs/adr/` | 03/12/2026 |
-| Site no ar conferido automaticamente depois de cada deploy de produção (workflow Produção) | 04/12/2026 |
+| Site no ar conferido pelo workflow Produção depois dos deploys de produção (disparo automático pendente) | 04/12/2026 |
+| Versionamento SemVer: `0.x` até a V6, que publica a v1.0.0; cada marco vira tag com release notes | 04/12/2026 |
+| Formatação com Prettier conferida na CI; atualizações por Dependabot, semanais e agrupadas | 04/12/2026 |
 | Testes de ponta a ponta com Playwright e axe-core, só como dependências de desenvolvimento (ADR 0007) | 03/12/2026 |
 | `next` atualizado para 16.4.6 (avisos de segurança até a 16.4.4) | 30/11/2026 |
 
 ## A determinar
+
+- **Lint:** esperar o typescript-eslint aceitar o TypeScript 7 ou trocar por um linter sem essa dependência
+  (Biome ou oxlint). Biblioteca nova: decisão do dono.
+- **Marca da gestão (V7):** a gestão fictícia passar a ser a da Luzir, para as duas partes contarem a mesma
+  história no portfólio. A `gestao-comercio` ainda usa a marca antiga (Ateliê Lume).
 
 
 ## Riscos
@@ -168,4 +204,8 @@ Lighthouse no site no ar (celular, 4G simulado, 04/12/2026; peça é a mediana d
 
 - **Contato fictício.** O WhatsApp `(11) 90000-0000` não pertence a ninguém; a faixa de demonstração avisa.
   O Instagram inventado foi retirado na V3 (ADR 0006).
+- **Gatilho do workflow Produção.** O evento `vercel.deployment.success` não chegou ao GitHub em nenhum deploy de
+  04/12/2026. Enquanto isso, a conferência do site no ar é disparada à mão (Actions → Produção → Run workflow).
+- **Sem lint.** A CI confere formatação, tipos, testes, build, ponta a ponta e segredos, mas não regras de lint,
+  até o ESLint aceitar o TypeScript 7.
 - **Fontes do Google no build.** `next/font` baixa as fontes durante o build, que precisa de internet (a CI tem).

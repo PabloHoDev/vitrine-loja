@@ -21,7 +21,8 @@ Proibido: commit direto na `main`, force-push na `main`, `--no-verify`.
 ## Checagens locais
 
 ```bash
-npm run verificar      # typecheck + testes de unidade + build
+npm run formatar       # formata o código com o Prettier
+npm run verificar      # formatação + typecheck + testes de unidade + build
 npm run e2e            # ponta a ponta e acessibilidade WCAG 2.1 AA (Playwright + axe), depois do build
 npm run ilustracoes    # se o catálogo mudou: regera public/pecas/ (a CI confere)
 ```
@@ -39,6 +40,12 @@ actions; eles passam pela mesma CI e revisão.
 - Todo link de WhatsApp sai de `src/lib/whatsapp.ts`.
 - Recurso externo novo (script, imagem, fonte) exige ajuste na CSP em `vercel.json`.
 - Biblioteca nova: combine na issue antes.
+- Formatação é do Prettier (`.prettierrc.json`); não discuta estilo no PR, rode `npm run formatar`.
+
+## Versões
+
+[SemVer](https://semver.org/lang/pt-BR/): `0.x` até a V6, que publica a v1.0.0. Cada marco fechado vira tag com
+release notes em [Releases](https://github.com/PabloHoDev/vitrine-loja/releases).
 
 ## Dados
 
