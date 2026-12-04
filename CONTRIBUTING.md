@@ -28,7 +28,9 @@ npm run ilustracoes    # se o catálogo mudou: regera public/pecas/ (a CI confer
 
 Na primeira vez, instale o navegador dos testes: `npx playwright install chromium`.
 
-A CI roda o mesmo, mais a auditoria de dependências e o Gitleaks.
+A CI roda o mesmo, mais a auditoria de dependências e o Gitleaks. O merge exige os três jobs verdes (build,
+ponta a ponta e segredos). O Dependabot abre, toda segunda-feira, PRs agrupados com atualizações de pacotes e de
+actions; eles passam pela mesma CI e revisão.
 
 ## Regras do código
 
