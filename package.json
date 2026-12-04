@@ -1,6 +1,6 @@
 {
   "name": "vitrine-loja",
-  "version": "1.0.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "Vitrine online com carrinho e pedido pelo WhatsApp (Next.js estático). Demonstração com a marca fictícia Luzir Semijoias.",
